@@ -43,7 +43,7 @@ const playerCharacter: playerCharacterType = {
     stories: "",
     description: "",
     notes: "",
-    choices: ["", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    choices: ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
 };
 
 const STEP_WHERE_CHARACTER_IS_SAVED = 6;

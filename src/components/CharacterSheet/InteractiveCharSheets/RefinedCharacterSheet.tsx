@@ -19,6 +19,7 @@ import DiceRoller from "../../ui/DiceRoller";
 import pathJson from "../../../assets/OfflineJsons/paths.json";
 import { Button } from "../../ui/Button/Button";
 import BreakOrRestPopup from "./Parts/BreakOrRestPopup";
+import LevelUp from "../CharacterBuilder/EditAndLevelupBits/LevelUp";
 
 type Props = {
     player: playerCharacterType;
@@ -66,6 +67,7 @@ export default function RefinedCharacterSheet({ player: player, setPlayer: setPl
     const itemString = itemDraft ?? getItemString(player.items);
 
     const [breakOrRestPopup, setBreakOrRestPopup] = useState(false);
+    const [levelUpPopup, setLevelUpPopup] = useState(false);
     const [useBreak, setUseBreak] = useState(1);
 
     useEffect(() => {
@@ -222,6 +224,12 @@ export default function RefinedCharacterSheet({ player: player, setPlayer: setPl
                 setIsOpen={setBreakOrRestPopup}
                 useBreak={useBreak}
             />
+            <LevelUp
+                player={player}
+                setPlayer={setPlayer}
+                showLevelUp={levelUpPopup}
+                setShowLevelUp={setLevelUpPopup}
+            />
 
             <div className="m-4 flex flex-col rounded-md border-2 border-solid border-body-700/20 bg-dark-400">
                 {/* Name/Level/Types */}
@@ -240,7 +248,15 @@ export default function RefinedCharacterSheet({ player: player, setPlayer: setPl
                         <div className="ml-2 mr-2 rounded-md bg-dark-300 p-2 text-lg font-bold md:text-xl">
                             Level: {player.level}
                         </div>
-                        <div className="text-mg ml-2 mr-2 rounded-md bg-nature-300 p-2 md:text-lg">Lvl Up</div>
+                        <Button
+                            className="ml-2 mr-2 p-2 md:text-lg"
+                            variant={"nature"}
+                            onClick={() => {
+                                setLevelUpPopup(true);
+                            }}
+                        >
+                            Lvl Up
+                        </Button>
                         <Button
                             className=" ml-2 mr-2 rounded-md p-2 md:text-lg"
                             variant={"soul"}
