@@ -50,6 +50,20 @@ export default function LevelUp({
     const [picking, setPicking] = useState(0);
     const [pickingLook, setPickingLook] = useState<Array<Trait | Spell>>([]);
 
+    // reload the current player when you open the modal
+    useEffect(() => {
+        if (!showLevelUp) return;
+        setTempPlayer({
+            ...player,
+            traits: [...player.traits],
+            arts: [...player.arts],
+            choices: [...player.choices],
+        });
+        setChosenStats([...player.choices]);
+        setChosenTraits(Array<Trait>(player.traits.length + 1));
+        setChosenArts(Array<Spell>(player.arts.length + 1));
+    }, [showLevelUp, player]);
+
     useEffect(() => {
         // if (!chosenStats) {
         //     setPlayer({
@@ -104,14 +118,14 @@ export default function LevelUp({
                         {chosenStats && tempPlayer && (
                             <>
                                 {/* Combat dice increase on Even lvls only */}
-                                {player.level % 2 == 0 && (
+                                {tempPlayer.level % 2 == 0 && (
                                     <div className="center m-2 flex flex-col rounded-md bg-dark-300 p-2">
-                                        <h2 className="mt-0">{`Combat Dice Increase: ${Math.floor(player.level / 2) + 4} -> ${Math.floor(player.level + 1 / 2) + 4}`}</h2>
+                                        <h2 className="mt-0">{`Combat Dice Increase: ${Math.floor(tempPlayer.level / 2) + 4} -> ${Math.floor((tempPlayer.level + 1) / 2) + 4}`}</h2>
                                     </div>
                                 )}
 
                                 {/* Statup on odd lvls only */}
-                                {player.level % 2 == 1 && (
+                                {tempPlayer.level % 2 == 1 && (
                                     <div className="m-4 items-center justify-center rounded-md border-2 border-solid border-body-700/20 bg-dark-400">
                                         <h1 className="m-2 rounded-md bg-dark-300 p-2">Main-stats</h1>
                                         <StatChoicePart
@@ -119,7 +133,7 @@ export default function LevelUp({
                                             setChosenStats={setChosenStats}
                                             mainOrSub={"main"}
                                             headerLine={<>Pick a Main-stat to increase by 1.</>}
-                                            startIndex={Math.floor(player.level / 2) + 5} //0-5 is for lvl 1, lvl 2 starts at 6
+                                            startIndex={Math.floor(tempPlayer.level / 2) + 5} //0-5 is for lvl 1, lvl 2 starts at 6
                                         />
                                         {/* Strength */}
                                         <StatChoicePart
@@ -132,7 +146,7 @@ export default function LevelUp({
                                                     in this stat.
                                                 </>
                                             }
-                                            startIndex={Math.floor(player.level / 2) + 6} // sub stats are only odd values.
+                                            startIndex={Math.floor(tempPlayer.level / 2) + 6} // sub stats are only odd values.
                                         />
                                     </div>
                                 )}
@@ -141,13 +155,13 @@ export default function LevelUp({
                                 <div className="center m-2 flex flex-col rounded-md bg-dark-300 p-2">
                                     <h2 className="mt-0">Traits</h2>
 
-                                    {player.traits.map((trait: string, id: number) => {
+                                    {tempPlayer.traits.map((trait: string, id: number) => {
                                         return (
                                             <div key={id}>
                                                 <TraitCard
                                                     _trait={
                                                         allTraits.filter((t) => {
-                                                            // if (player.traits.includes(t.name)) console.log(t.name);
+                                                            // if (tempPlayer.traits.includes(t.name)) console.log(t.name);
                                                             return t.name == trait;
                                                         })[0]
                                                     }
@@ -159,10 +173,10 @@ export default function LevelUp({
                                                             const lookingTraits = allTraits.filter((trait) => {
                                                                 let hasPath = false;
                                                                 const tier = Math.round(0.39 * id + 0.5).toString(); // (1,1,1,2,2,2,3,3,4,4,5)
-                                                                player.paths.forEach((path) => {
+                                                                tempPlayer.paths.forEach((path) => {
                                                                     // Not already picked, and has the req path.
                                                                     hasPath =
-                                                                        !player.traits.includes(
+                                                                        !tempPlayer.traits.includes(
                                                                             trait.name.toLowerCase()
                                                                         ) &&
                                                                         (hasPath ||
@@ -189,10 +203,11 @@ export default function LevelUp({
                                 <div className="m-2 grid grid-cols-2 rounded-md bg-dark-300 p-2">
                                     <h2 className="center mt-0 flex">Arts</h2>
                                     <div className="m-2 rounded-md bg-soul p-2 text-lg font-bold md:text-xl">
-                                        Strain {player.calculatedStats.curStrain} / {player.calculatedStats.maxStrain}
+                                        Strain {tempPlayer.calculatedStats.curStrain} /{" "}
+                                        {tempPlayer.calculatedStats.maxStrain}
                                     </div>
                                     <div className="col-span-2 flex flex-col gap-2">
-                                        {player.arts.map((art: string, id: number) => {
+                                        {tempPlayer.arts.map((art: string, id: number) => {
                                             return (
                                                 <ArtCard
                                                     key={id}
@@ -208,7 +223,7 @@ export default function LevelUp({
                                                         onClick: () => {
                                                             const lookingArts = allSpells.filter((spell) => {
                                                                 let hasPath = false;
-                                                                const exses = player.traits.includes(
+                                                                const exses = tempPlayer.traits.includes(
                                                                     "magical knowledge"
                                                                 )
                                                                     ? -5
@@ -219,13 +234,13 @@ export default function LevelUp({
                                                                 ); // (1,1,1,2,2,2,3,3,4,4,5)
 
                                                                 // Not already picked, and has the req path.
-                                                                hasPath = !player.arts.includes(
+                                                                hasPath = !tempPlayer.arts.includes(
                                                                     spell.name.toLowerCase()
                                                                 );
                                                                 hasPath = hasPath && spell.level <= tier;
                                                                 hasPath =
                                                                     hasPath &&
-                                                                    player.paths.includes(spell.stat.toLowerCase());
+                                                                    tempPlayer.paths.includes(spell.stat.toLowerCase());
 
                                                                 return hasPath;
                                                             });
@@ -245,10 +260,6 @@ export default function LevelUp({
                                     className={cn("m-1")}
                                     onClick={() => {
                                         setPlayer({ ...tempPlayer, level: tempPlayer.level + 1, choices: chosenStats });
-                                        window.localStorage.setItem(
-                                            `character-${player.name.toLowerCase().replace(" ", "~")}`,
-                                            JSON.stringify(player)
-                                        );
                                         setShowLevelUp(false);
                                     }}
                                 >
