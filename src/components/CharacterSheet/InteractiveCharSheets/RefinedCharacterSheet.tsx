@@ -71,6 +71,7 @@ export default function RefinedCharacterSheet({ player: player, setPlayer: setPl
     const [useBreak, setUseBreak] = useState(1);
 
     useEffect(() => {
+        console.log(player.arts.length);
         window.localStorage.setItem(`character-${player.name.toLowerCase().replace(" ", "~")}`, JSON.stringify(player));
     }, [player]);
 

@@ -130,26 +130,26 @@ export default function CharacterBuilderPage() {
         setPlayer({ ...player, items: itemList });
     }, [chosenItems]);
 
-    useEffect(() => {
-        if (player.traits.includes("magical knowledge")) {
-            if (player.arts.length <= 4) setPlayer({ ...player, arts: player.arts.concat(["", ""]) });
-        } else {
-            if (player.arts.length > 4) setPlayer({ ...player, arts: player.arts.slice(0, 4) });
-        }
+    // useEffect(() => {
+    // if (player.traits.includes("magical knowledge")) {
+    //     if (player.arts.length <= 4) setPlayer({ ...player, arts: player.arts.concat(["", ""]) });
+    // } else {
+    //     if (player.arts.length > 4) setPlayer({ ...player, arts: player.arts.slice(0, 4) });
+    // }
 
-        if (player.traits.includes("body of iron")) {
-            chosenItems[2] = {
-                name: "body of iron",
-                description: "This is not an actual item, just a placeholder for the trait 'Body of Iron'.",
-                effect: "While you are not wearing armor, you have +1 Shielding, +1 Speed, and +LEVEL Max Health.",
-                upgrades: [],
-                tags: "armor, traitReq",
-                rarity: "trait",
-                cost: 0,
-                tier: 1,
-            }; // armor
-        }
-    }, [player.traits]);
+    // if (player.traits.includes("body of iron")) {
+    //     chosenItems[2] = {
+    //         name: "body of iron",
+    //         description: "This is not an actual item, just a placeholder for the trait 'Body of Iron'.",
+    //         effect: "While you are not wearing armor, you have +1 Shielding, +1 Speed, and +LEVEL Max Health.",
+    //         upgrades: [],
+    //         tags: "armor, traitReq",
+    //         rarity: "trait",
+    //         cost: 0,
+    //         tier: 1,
+    //     }; // armor
+    // }
+    // }, [player.traits]);
 
     return (
         <div className="">

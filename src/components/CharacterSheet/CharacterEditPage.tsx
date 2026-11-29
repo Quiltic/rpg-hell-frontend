@@ -142,18 +142,17 @@ export default function CharacterEditPage() {
     }, [chosenStats]);
 
     useEffect(() => {
-        if (player.traits.includes("magical knowledge")) {
-            if (player.arts.length <= 4)
-                setPlayer((prev) => {
-                    return { ...prev, arts: prev.arts.concat(["", ""]) };
-                });
-        } else {
-            if (player.arts.length > 4)
-                setPlayer((prev) => {
-                    return { ...prev, arts: prev.arts.slice(0, 4) };
-                });
-        }
-        //sick josh here: this wont include the above code due to race condition
+        // if (player.traits.includes("magical knowledge")) {
+        //     if ((player.arts.length + player.level) <= (4+player.level))
+        //         setPlayer((prev) => {
+        //             return { ...prev, arts: prev.arts.concat(["", ""]) };
+        //         });
+        // } else {
+        //     if ((player.arts.length + player.level) > (4+player.level))
+        //         setPlayer((prev) => {
+        //             return { ...prev, arts: prev.arts.slice(0, (3+player.level)) };
+        //         });
+        // }
         window.localStorage.setItem(`character-${player.name.toLowerCase().replace(" ", "~")}`, JSON.stringify(player));
     }, [player]);
 
@@ -314,12 +313,12 @@ export default function CharacterEditPage() {
                                             onClick: () => {
                                                 const lookingArts = allSpells.filter((spell) => {
                                                     let hasPath = false;
-                                                    const exses = player.traits.includes("magical knowledge") ? -5 : -3;
-                                                    const tier = Math.max(1, Math.round(0.39 * (id + exses) + 0.5)); // (1,1,1,2,2,2,3,3,4,4,5)
+
+                                                    const tier = Math.max(1, Math.round(0.39 * (id - 2) + 0.5)); // (1,1,1,2,2,2,3,3,4,4,5)
 
                                                     // Not already picked, and has the req path.
                                                     hasPath = !player.arts.includes(spell.name.toLowerCase());
-                                                    hasPath = hasPath && spell.level <= tier;
+                                                    hasPath = hasPath && spell.level == tier;
                                                     hasPath =
                                                         hasPath && player.paths.includes(spell.stat.toLowerCase());
 
