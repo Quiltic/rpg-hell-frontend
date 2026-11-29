@@ -25,13 +25,22 @@ export default function EditStats({
     setShowEditStats,
 }: Props) {
     const [useDeeperLearning, setUseDeeperLearning] = useState(chosenStats[5] != "");
+    const [statlvl, setstatlvl] = useState([...Array.from({ length: Math.floor((playerLevel - 1) / 2) }, (_, i) => i)]);
+
+    console.log(playerLevel);
 
     useEffect(() => {
-        if (!useDeeperLearning) {
+        if (!useDeeperLearning && statlvl) {
             const tempArray: Array<statline> = changeItemInArray(chosenStats, 5, "");
             setChosenStats(changeItemInArray(tempArray, 4, ""));
         }
     }, [useDeeperLearning]);
+
+    useEffect(() => {
+        setstatlvl([...Array.from({ length: Math.floor((playerLevel - 1) / 2) }, (_, i) => i)]);
+        setUseDeeperLearning(chosenStats[5] != "");
+        console.log([...Array.from({ length: Math.floor((playerLevel - 1) / 2) }, (_, i) => i)]);
+    }, [chosenStats]);
 
     return (
         <Popup
@@ -42,7 +51,7 @@ export default function EditStats({
             displayedContent={
                 <>
                     <div className="m-4 items-center justify-center rounded-md border-2 border-solid border-body-700/20 bg-dark-400">
-                        <h1 className="m-2 rounded-md bg-dark-300 p-2">Main-stats</h1>
+                        <h1 className="m-2 rounded-md bg-dark-300 p-2">Level 1 Main-stats</h1>
                         <StatChoicePart
                             chosenStats={chosenStats}
                             setChosenStats={setChosenStats}
@@ -57,25 +66,10 @@ export default function EditStats({
                             headerLine={<>Again pick a Main-stat to increase by 1.</>}
                             startIndex={1}
                         />
-
-                        {/* 01,,,,6,8,10,12 */}
-
-                        <>
-                            {[...Array(Math.floor((playerLevel - 1) / 2))].map((lvl) => {
-                                <StatChoicePart
-                                    key={lvl}
-                                    chosenStats={chosenStats}
-                                    setChosenStats={setChosenStats}
-                                    mainOrSub={"main"}
-                                    headerLine={<>Again pick a Main-stat to increase by 1.</>}
-                                    startIndex={2 * lvl + 4}
-                                />;
-                            })}
-                        </>
                     </div>
 
                     <div className="m-4 items-center justify-center rounded-md border-2 border-solid border-body-700/20 bg-dark-400">
-                        <h1 className="m-2 rounded-md bg-dark-300 p-2">Sub-stats</h1>
+                        <h1 className="m-2 rounded-md bg-dark-300 p-2">Level 1 Sub-stats</h1>
                         {/* Strength */}
                         <StatChoicePart
                             chosenStats={chosenStats}
@@ -169,28 +163,36 @@ export default function EditStats({
                                 )}
                             </div>
                         )}
-
-                        {/* ,,23,,,7,9,11,13 */}
-
-                        <>
-                            {[...Array(Math.floor((playerLevel - 1) / 2))].map((lvl) => {
-                                <StatChoicePart
-                                    key={lvl}
-                                    chosenStats={chosenStats}
-                                    setChosenStats={setChosenStats}
-                                    mainOrSub={"sub"}
-                                    headerLine={
-                                        <>
-                                            Pick another <strong>Strength</strong>. Gain +1 in this stat.
-                                        </>
-                                    }
-                                    startIndex={2 * lvl + 5}
-                                    ignoreNext={true}
-                                    ignorePast={true}
-                                />;
-                            })}
-                        </>
                     </div>
+
+                    {/* Extreamly Temporary (probably not) lvl code */}
+                    {[3, 5, 7, 9, 11].map((lvl: number, id: number) => {
+                        return (
+                            <>
+                                {lvl <= playerLevel && (
+                                    <div className="m-4 items-center justify-center rounded-md border-2 border-solid border-body-700/20 bg-dark-400">
+                                        <h1 className="m-2 rounded-md bg-dark-300 p-2">Level {lvl} Stat Increase</h1>
+                                        {/* 01,,,,6,8,10,12 */}
+                                        <StatChoicePart
+                                            chosenStats={chosenStats}
+                                            setChosenStats={setChosenStats}
+                                            mainOrSub={"main"}
+                                            headerLine={<>Increase a Main-stat by 1.</>}
+                                            startIndex={2 * id + 6}
+                                        />
+                                        {/* ,,23,,,7,9,11,13 */}
+                                        <StatChoicePart
+                                            chosenStats={chosenStats}
+                                            setChosenStats={setChosenStats}
+                                            mainOrSub={"sub"}
+                                            headerLine={<>Increase a Sub-stat by +1.</>}
+                                            startIndex={2 * id + 7}
+                                        />
+                                    </div>
+                                )}
+                            </>
+                        );
+                    })}
                 </>
             }
         />
