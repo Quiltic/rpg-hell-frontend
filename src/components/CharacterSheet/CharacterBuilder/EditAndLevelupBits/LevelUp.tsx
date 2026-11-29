@@ -3,7 +3,7 @@ import StatChoicePart from "../Parts/StatChoicePart";
 import { changeItemInArray } from "../../../../util/creatureHelpers";
 import { useState, useEffect } from "react";
 import Popup from "../../../ui/Popups/Popup";
-import { Switch } from "@headlessui/react";
+import { Disclosure, Switch } from "@headlessui/react";
 import { playerCharacterType } from "../../../../types/playerCharacterType";
 import { Button } from "../../../ui/Button/Button";
 import { cn } from "../../../../styling/utilites";
@@ -13,6 +13,8 @@ import { Trait, Spell } from "../../../../client";
 import { useSpells } from "../../../../hooks/useSpells";
 import { useTraits } from "../../../../hooks/useTraits";
 import SwapPopupPart from "../Parts/SwapPopupPart";
+import { ChevronIcon } from "../../../../assets/IconSVGs/heroiconsSVG";
+import { ChevronRightIcon } from "@heroicons/react/20/solid";
 
 type statline = "" | "body" | "mind" | "soul" | "arcana" | "charm" | "finesse" | "nature";
 
@@ -24,6 +26,11 @@ type Props = {
     // playerLevel: number;
     showLevelUp: boolean;
     setShowLevelUp: (eah: boolean) => void;
+};
+
+type newOptionsAtThisLevelListProps = {
+    player: playerCharacterType;
+    tierTuple: [number, number];
 };
 
 export default function LevelUp({
@@ -125,7 +132,7 @@ export default function LevelUp({
 
     return (
         <Popup
-            displayedContentName={`Level Up ${tempPlayer.level - 1} -> ${tempPlayer.level}`}
+            displayedContentName={`Level Up ${tempPlayer.level - 1} → ${tempPlayer.level}`}
             isOpen={showLevelUp}
             setIsOpen={setShowLevelUp}
             isSmol={false}
@@ -155,25 +162,31 @@ export default function LevelUp({
                         location={picking}
                     />
 
-                    <div>
-                        Things you get this level
-                        {tempPlayer.level == 3 && `: A New Path!`}
-                        {tempPlayer.level != 3 && `: Increase in HP/Strain`}
-                        {tempPlayer.level % 2 == 0 && `, +1 Combat Dice`}
-                        {tempPlayer.level % 2 == 1 && `, a Stat Increase`}, a new T
-                        {Math.round(0.39 * tempPlayer.level + 0.5)} Trait
-                        {/* IDK how to do else statements here */}
-                        {tempTier[0] == tempTier[1] &&
-                            `, and a new T${Math.round(0.39 * tempPlayer.level + 0.5)} Art, and an Item Upgrade!`}
-                        {tempTier[0] != tempTier[1] &&
-                            `, a new T${Math.round(0.39 * tempPlayer.level + 0.5)} Art, and an Item Upgrade!`}
+                    <div className="m-2 rounded-md bg-dark-400 p-4 text-light-300">
+                        <Disclosure defaultOpen>
+                            <Disclosure.Button className="group flex w-full items-center gap-1 font-bold">
+                                <ChevronRightIcon className="h-5 w-5 transition-transform group-data-[headlessui-state=open]:rotate-90" />
+                                Things you get this level
+                            </Disclosure.Button>
+                            <Disclosure.Panel>
+                                <ul className="list-outside list-disc pl-8 [&>li]:m-1">
+                                    {tempPlayer.level == 3 && <li>A New Path!</li>}
+                                    {tempPlayer.level % 2 == 0 && <li>+1 Combat Dice</li>}
+                                    {tempPlayer.level % 2 == 1 && <li>A Stat Increase</li>}
+                                    <li>A new T{tempTier[0]} Trait</li>
+                                    <li>A new T{tempTier[0]} Art</li>
+                                    {tempTier[0] != tempTier[1] && <li>An Item Upgrade!</li>}
+                                </ul>
+                            </Disclosure.Panel>
+                        </Disclosure>
                     </div>
+
                     {chosenStats && tempPlayer && (
                         <>
                             {/* Combat dice increase on Even lvls only */}
                             {tempPlayer.level % 2 == 0 && (
                                 <div className="center m-2 flex flex-col rounded-md bg-dark-300 p-2">
-                                    <h2 className="mt-0">{`Combat Dice Increase: ${Math.floor((tempPlayer.level - 1) / 2) + 4} -> ${Math.floor(tempPlayer.level / 2) + 4}`}</h2>
+                                    <h2 className="mt-0">{`Combat Dice Increase: ${Math.floor((tempPlayer.level - 1) / 2) + 4} → ${Math.floor(tempPlayer.level / 2) + 4}`}</h2>
                                 </div>
                             )}
 
@@ -337,5 +350,21 @@ export default function LevelUp({
                 </>
             }
         />
+    );
+}
+
+function newOptionsAtThisLevelList({ player, tierTuple }: newOptionsAtThisLevelListProps) {
+    return (
+        <div>
+            <span className="font-bold">Things you get this level</span>
+            <ul>
+                {player.level == 3 && <li>A New Path!</li>}
+                {player.level % 2 == 0 && <li>+1 Combat Dice</li>}
+                {player.level % 2 == 1 && <li>a Stat Increase</li>}
+                <li>a new T{tierTuple[0]} Trait</li>
+                <li>a new T{tierTuple[0]} Art</li>
+                {tierTuple[0] != tierTuple[1] && <li>an Item Upgrade!</li>}
+            </ul>
+        </div>
     );
 }
