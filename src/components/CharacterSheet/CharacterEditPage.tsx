@@ -8,13 +8,15 @@ import EditStats from "./CharacterBuilder/EditAndLevelupBits/EditStats";
 import toast from "react-hot-toast";
 import { useSpells } from "../../hooks/useSpells";
 import { useTraits } from "../../hooks/useTraits";
-import { titleCase } from "../../util/textFormatting";
+import { capitalize, titleCase } from "../../util/textFormatting";
 import Statblock from "../CreaturesPages/Parts/StatblockPart";
 import ArtCard from "../SpellsPages/SpellCardStuff/artCard";
 import TraitCard from "../TraitsPages/TraitCardStuff/traitCard";
 import SwapPopupPart from "./CharacterBuilder/Parts/SwapPopupPart";
 import path from "node:path";
 import { PlusIcon } from "@heroicons/react/24/outline";
+import pathJson from "../../assets/OfflineJsons/paths.json";
+import PathGrabber from "./CharacterBuilder/EditAndLevelupBits/PathGrabber";
 
 type statline = "" | "body" | "mind" | "soul" | "arcana" | "charm" | "finesse" | "nature";
 
@@ -63,6 +65,7 @@ export default function CharacterEditPage() {
     const [showEditStats, setShowEditStats] = useState(false);
     const [showEditTraits, setShowEditTraits] = useState(false);
     const [showEditArts, setShowEditArts] = useState(false);
+    const [showPaths, setShowPaths] = useState(false);
 
     const [chosenTraits, setChosenTraits] = useState<Array<Trait>>(Array<Trait>(player.traits.length));
     const [chosenArts, setChosenArts] = useState<Array<Spell>>(Array<Spell>(player.arts.length));
@@ -254,6 +257,15 @@ export default function CharacterEditPage() {
                 location={picking}
             />
 
+            <PathGrabber
+                player={player}
+                setPlayer={setPlayer}
+                open={showPaths}
+                setOpen={setShowPaths}
+                pathID={picking}
+            />
+
+            {/* Top Bar */}
             <div className="m-2 flex flex-row items-center justify-end rounded-md bg-dark-400 p-2">
                 <div className="flex flex-row items-center justify-center font-bold">
                     Level:
@@ -304,6 +316,30 @@ export default function CharacterEditPage() {
 
             {player.name != "all" && (
                 <>
+                    {/* Paths */}
+                    <div className="center flex flex-row rounded-md bg-dark-400">
+                        {player.paths.map((pathName: string, id: number) => {
+                            const path = pathJson.find((p) => {
+                                return p.name == pathName;
+                            });
+                            return (
+                                <div
+                                    key={id}
+                                    className={`m-2 rounded-md p-2 text-lg font-bold md:text-xl bg-${path ? path?.color : "dark-300"} 
+                                    ${player.level >= 3 || id != 2 ? "clickable" : ""}`}
+                                    onClick={() => {
+                                        if (player.level >= 3 || id != 2) {
+                                            setPicking(id);
+                                            setShowPaths(true);
+                                        }
+                                    }}
+                                >
+                                    {path ? `${path.icon} ${capitalize(path.name)} ${path.icon}` : `${pathName}`}
+                                </div>
+                            );
+                        })}
+                    </div>
+                    {/* Stats */}
                     <div className="flex items-center justify-center">
                         <Statblock
                             player={player}
