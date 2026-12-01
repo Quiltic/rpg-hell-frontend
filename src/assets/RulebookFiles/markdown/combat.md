@@ -6,30 +6,23 @@ tags: []
 
 # Combat
 
-Combat is split up into Rounds, with each Round lasting 10 seconds. To start you must do [Initative](#initative), though how your GM handles this may varies. Then when a character (player or NPC) start their turn, they take effects from Arts or afflctions then roll their [COMBAT DICE](#actiondice). These dice can be used to activate abilities and do [actions](#commonactions).
+Combat is split up into Rounds, with each Round lasting 10 seconds. To start you must do [Initative](#initative), though how your GM handles this may varies. Then when a character (player or NPC) start their turn, they take effects from Arts or afflctions then roll their [COMBAT DICE](#actiondice). These dice can be used to activate Traits, Arts, and [actions](#commonactions).
 
 ## Initiative
 
 All creatures in combat must roll Initiative to see when they may do their Actions in Combat.
-This value is calculated by rolling ## (2 dice) then adding the characters Speed. Ties are decided based on the creatures base Speed (highest first). Players always win if speeds are the same.
+This value is calculated by rolling a d12 then adding the characters SPEED. Ties are decided based on the creatures base Speed (highest first). Players always win if speeds are the same.
 Whichever creature has the highest Initiative goes first. Once all creatures have gone the Round is over and it goes back to being the first creatures turn.
 
 The world and vehicles (earthquakes, neutral NPC's, carts, and other creature related actions) always go last in Initiative.
 
 ## Action Dice
 
-At the beginning of your turn you roll an amount of dice based on your **COMBAT DICE** (Temp name). COMBAT DICE can be calculated as 4+(lvl/2) [rounded down].
-You can spend these dice to do actions in Combat. Every action asks for a different amount of dice, denoted next to the Action as a number of #. Depending on the action taken the values for the dice may or may not matter.
-: For example, when you take/use the action Bull Rush it requires you to give it ##, or two dice. These dice values do not matter as you will always do its effect. On the other hand the Dagger Master trait asks for #, one dice, but requires a 6 to do its effect in combat.
+At the beginning of your turn you roll an amount of dice based on your **COMBAT DICE**. At level 1 you have 4 **COMBAT DICE** and get an extra COMBAT DICE every even level (2, 4, 6, 8, 10, etc.).
+You can spend these dice to do actions in Combat. Every action asks for a different amount of dice, denoted next to the Action as a number of ⚂. Depending on the action taken the values for the dice may or may not matter.
+: For example, when you try to Grapple it requires you to give it ⚂⚂, or two dice. These dice values do not matter as you will always do its effect. On the other hand to 'Flex' asks ⚂, one dice, but requires a 6 to do its effect in combat.
 
-Attacks and Contests count as ## (2 dice), Movement counts as # (1 dice), and Spells and Traits have varying amounts, which are listed next to them under Dice.
-
-### Attack Dice Values Matter
-
-All weapons have special actions when you wield them. In order to be able to get this effect you must have the required Stat values, denoted next to the weapon. If you don't have these requirements you can still use the weapon but you only get the 4 or less effect regardless of dice values given.
-
-On Attacks when you give ## (2 dice) you take the sum of these dice, sometimes giving special effects. Higher sums are better than lower sums. By default the high value is 9 and the low value is 4.
-: For example a sword (short or long) does 1 extra damage on a 9 or higher, and 1 less damage on a 4 or lower.
+Attacks and Contests count as ⚂⚂ (2 dice), Movement counts as ⚂ (1 dice), and Arts have varying amounts, which are stated inside them.
 
 ## Common Actions
 
@@ -57,25 +50,26 @@ _These are actions every creature has access to._
 
 ::definitions{name="help"}
 
-## Damage and Armor
+## Health and Damage
 
 Your Health is how much you can take before you are put on Death's Door, and is calculated by <span style="font-family: monospace; font-size: 1.3em">Health = Level + 4\*Body + 3\*Mind + 2\*Soul</span>
 
-Armors give special bonuses based on the type of armor. The most prevalent bonus is a special set of Health called **Armor Stacks**. Different armors provide a varying amount of Armor Stacks.
-Armor Stacks are reduced before you take normal Health loss. Unlike normal Health Armor Stacks cannot be regained from Healing Items or most Spells.
-You can have a max of 75 Armor Stacks (Temp number) at any given point in time.
 
--   Armor Stacks do not reduce damage from, Falling, Drowning, Armor Penetration, or excess Soul Strain.
+### Attacks and Dodge
 
-Other armors provide **Dodge**. When you take damage while having stacks of Dodge you may choose to you may reduce the damage taken in half (rounded up) then reduce Dodge by 1.
+Attacks almost always cost ⚂⚂ or sometimes ⚂+3. Adding these values together gives the Attack Sum. If the **dice given** total 7 or less you get the Attack Bonus, if it totals 11 or higher you get the Attack Downside (if it has one). Again these values are not the Attack Sum just the dice given.
+When someone is Attacked they roll 1d12 + DODGE. If they **roll higher** than the Attack Sum then they do not get Hit. If they roll **equal or less** than the Attack Sum they are Hit and take any On Hit effects. 
+If they roll a 12 on the dice they never get hit regardless of Attack Sum. 
+If they roll a 1 on the dice they are Crit and take the On Hit twice!
 
--   Dodge does not reduce damage from, Burn, Bleed, Knockback, Drowning, or excess Soul Strain.
+*Attack Bonuses and Downsides can stack with themselves and each other.*
 
-Lastly most Soul armors provide **Ward**. When you gain stacks of Blinded, Burning, Marked, Poisoned, Silenced, Slow, Stunned, or Wet you may reduce the number of Ward you have by 1 to negate gaining the stacks.
-You cannot remove stacks with ward once you have gained them.
-You may only have a max of 4 Ward at any given point in time.
+### Shielding
 
-<span style="font-family: monospace; font-size: 1.3em">All effects from Armor are regained at the end of a Rest.</span>
+When someone takes damage, they reduce it by their SHIELDING, to a minimum of 1.
+For instance if you were to take 4 damage but have 1 Shielding then you only take 3 damage. Alternatively if you take 1 damage and have 1 Shielding you still take 1 damage.
+Certain effects, such as Burn, fall damage, and the Attack Bonus from Axes, ignore Shielding. 
+
 
 ### Going to 0 and Death's Door
 
@@ -87,18 +81,18 @@ While you have stacks of Death's Door you gain a specific ailment.
 
 ### Fall Damage
 
-If you fall from more than 3 tiles up you take damage equal to how many tiles you have fallen. For example if you fell from 3 tiles you take no damage, but if you fall from 7 tiles up you would take 7 damage.
+If you fall from more than 3 tiles up you take damage equal to how many tiles you have fallen. For example if you fell from 3 tiles you take no damage, but if you fall from 7 tiles up you would take 7 damage. This damage ignores Shielding and counts as Physical Damage.
 
 ### Knockback Damage
 
-If you are knocked back into non-destructible surface (wall) you take damage for every tile you do not move. For example; if you get knocked back 5 tiles and hit a wall after 2 tiles you take 3 damage.
+If you are knocked back into non-destructible surface (wall) you take Physical damage for every tile you do not move. For example; if you get knocked back 5 tiles and hit a wall after 2 tiles you take 3 damage. 
 
 ## Cover
 
 While a creature is behind something that is covering at least half of them they gain some amount of Protection.
 
 -   Half Cover \- Gain +1 Dodge against non-Area Attacks made from the other side of the cover.
--   Complete Cover (a wall) \- You can't be targeted by non-Area Attacks made from the other side of the cover.
+-   Complete Cover (a wall) \- You can't be targeted by non-Area effects made from the other side of the cover.
 
 ## Optional Rules
 
