@@ -38,8 +38,7 @@ export default function EditStats({
 
     useEffect(() => {
         setstatlvl([...Array.from({ length: Math.floor((playerLevel - 1) / 2) }, (_, i) => i)]);
-        setUseDeeperLearning(chosenStats[5] != "");
-        console.log([...Array.from({ length: Math.floor((playerLevel - 1) / 2) }, (_, i) => i)]);
+        if (chosenStats[4] != "") setUseDeeperLearning(true);
     }, [chosenStats]);
 
     return (
@@ -109,7 +108,7 @@ export default function EditStats({
                                 )}
 
                                 <Switch
-                                    checked={useDeeperLearning || chosenStats[5] != ""}
+                                    checked={useDeeperLearning}
                                     onChange={setUseDeeperLearning}
                                     className={`${
                                         useDeeperLearning ? "bg-body" : "bg-dark-700"
