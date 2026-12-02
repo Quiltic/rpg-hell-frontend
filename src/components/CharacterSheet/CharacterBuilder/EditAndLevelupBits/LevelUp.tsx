@@ -15,6 +15,9 @@ import { useTraits } from "../../../../hooks/useTraits";
 import SwapPopupPart from "../Parts/SwapPopupPart";
 import { ChevronIcon } from "../../../../assets/IconSVGs/heroiconsSVG";
 import { ChevronRightIcon } from "@heroicons/react/20/solid";
+import pathJson from "../../../../assets/OfflineJsons/paths.json";
+import { capitalize } from "../../../../util/textFormatting";
+import PathGrabber from "./PathGrabber";
 
 type statline = "" | "body" | "mind" | "soul" | "arcana" | "charm" | "finesse" | "nature";
 
@@ -55,6 +58,7 @@ export default function LevelUp({
 
     const [showEditTraits, setShowEditTraits] = useState(false);
     const [showEditArts, setShowEditArts] = useState(false);
+    const [showPaths, setShowPaths] = useState(false);
 
     const [picking, setPicking] = useState(0);
     const [pickingLook, setPickingLook] = useState<Array<Trait | Spell>>([]);
@@ -65,8 +69,8 @@ export default function LevelUp({
         setTempPlayer({
             ...player,
             level: player.level + 1,
-            traits: [...player.traits, "missing"],
-            arts: [...player.arts, "missing"],
+            traits: [...player.traits, ""],
+            arts: [...player.arts, ""],
             choices: [...player.choices],
         });
         setChosenStats([...player.choices]);
@@ -162,6 +166,14 @@ export default function LevelUp({
                         location={picking}
                     />
 
+                    <PathGrabber
+                        player={tempPlayer}
+                        setPlayer={setTempPlayer}
+                        open={showPaths}
+                        setOpen={setShowPaths}
+                        pathID={picking}
+                    />
+
                     <div className="m-2 rounded-md bg-dark-400 p-4 text-light-300">
                         <Disclosure defaultOpen>
                             <Disclosure.Button className="group flex w-full items-center gap-1 font-bold">
@@ -183,6 +195,35 @@ export default function LevelUp({
 
                     {chosenStats && tempPlayer && (
                         <>
+                            {/* Paths */}
+                            <div className="center m-2 flex flex-col rounded-md bg-dark-400 p-2">
+                                <h2>Unlocked a New Path</h2>
+                                <div className="flex flex-row">
+                                    {player.paths.map((pathName: string, id: number) => {
+                                        const path = pathJson.find((p) => {
+                                            return p.name == pathName;
+                                        });
+                                        return (
+                                            <div
+                                                key={id}
+                                                className={`m-2 rounded-md p-2 text-lg font-bold md:text-xl bg-${path ? path?.color : "dark-300"} 
+                                                ${id == 2 ? "clickable" : ""}`}
+                                                onClick={() => {
+                                                    if (id == 2) {
+                                                        setPicking(id);
+                                                        setShowPaths(true);
+                                                    }
+                                                }}
+                                            >
+                                                {path
+                                                    ? `${path.icon} ${capitalize(path.name)} ${path.icon}`
+                                                    : `${pathName}`}
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+
                             {/* Combat dice increase on Even lvls only */}
                             {tempPlayer.level % 2 == 0 && (
                                 <div className="center m-2 flex flex-col rounded-md bg-dark-300 p-2">
@@ -236,7 +277,7 @@ export default function LevelUp({
                                             )}
                                             {id == tempPlayer.traits.length - 1 && (
                                                 <>
-                                                    {tempPlayer.traits[id] == "missing" && (
+                                                    {tempPlayer.traits[id] == "" && (
                                                         <div
                                                             className="clickable m-4 flex w-48
                                                     flex-col items-center justify-center rounded-md border-2 border-solid border-body-700/10 
@@ -249,7 +290,7 @@ export default function LevelUp({
                                                             <PlusIcon className="h-12 w-12" />
                                                         </div>
                                                     )}
-                                                    {tempPlayer.traits[id] != "missing" && (
+                                                    {tempPlayer.traits[id] != "" && (
                                                         <TraitCard
                                                             _trait={
                                                                 allTraits.filter((t) => {
@@ -286,8 +327,7 @@ export default function LevelUp({
                                     {tempPlayer.arts.map((art: string, id: number) => {
                                         return (
                                             <div key={id}>
-                                                {(id < tempPlayer.arts.length - 1 ||
-                                                    tempPlayer.arts[id] != "missing") && (
+                                                {(id < tempPlayer.arts.length - 1 || tempPlayer.arts[id] != "") && (
                                                     <ArtCard
                                                         key={id}
                                                         _spell={
@@ -305,7 +345,7 @@ export default function LevelUp({
                                                         }}
                                                     />
                                                 )}
-                                                {tempPlayer.arts[id] == "missing" && (
+                                                {tempPlayer.arts[id] == "" && (
                                                     <div
                                                         className="clickable m-4 flex w-48
                                                         flex-col items-center justify-center rounded-md border-2 border-solid border-body-700/10 
@@ -350,21 +390,5 @@ export default function LevelUp({
                 </>
             }
         />
-    );
-}
-
-function newOptionsAtThisLevelList({ player, tierTuple }: newOptionsAtThisLevelListProps) {
-    return (
-        <div>
-            <span className="font-bold">Things you get this level</span>
-            <ul>
-                {player.level == 3 && <li>A New Path!</li>}
-                {player.level % 2 == 0 && <li>+1 Combat Dice</li>}
-                {player.level % 2 == 1 && <li>a Stat Increase</li>}
-                <li>a new T{tierTuple[0]} Trait</li>
-                <li>a new T{tierTuple[0]} Art</li>
-                {tierTuple[0] != tierTuple[1] && <li>an Item Upgrade!</li>}
-            </ul>
-        </div>
     );
 }

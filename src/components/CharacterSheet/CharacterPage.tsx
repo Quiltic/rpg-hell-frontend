@@ -34,7 +34,7 @@ const blankPC: playerCharacterType = {
     },
     items: ["$ - 1 bag", "bandage"], // any number of items, auto lookup if short, otherwise its "Name - description" as made by player
 
-    paths: ["", "", "🔒 Locked until Lvl 3 🔒"], // get two at lvl 1 then one more at lvl 3
+    paths: ["Failed", "To", "Load"], // get two at lvl 1 then one more at lvl 3
     traits: ["", ""], // # of traits per tier, 3,3,2,2,1
     arts: ["", "", "", ""], // # of Arts per tier, 5,3,2,2,1
 
@@ -42,6 +42,7 @@ const blankPC: playerCharacterType = {
     description: "",
     notes: "",
     choices: [],
+    uniqueData: [],
 };
 
 export default function CharacterPage() {
@@ -65,6 +66,17 @@ export default function CharacterPage() {
             setCurCharacter(blankPC);
         }
     }, [character]);
+
+    function getFastloadChar(name: string) {
+        const pc = window.localStorage.getItem(`${name?.toLowerCase()}`);
+        // console.log(JSON.parse(pc),`character-${name?.toLowerCase()}`);
+
+        if (pc) {
+            return JSON.parse(pc);
+        } else {
+            return blankPC;
+        }
+    }
 
     return (
         <div className="flex flex-col">
@@ -151,30 +163,37 @@ export default function CharacterPage() {
                         </div>
 
                         {/* List of People */}
-                        <div className="cols-span-3 grid">
-                            {allSavedCharacters?.map((character: string, id: number) => {
-                                const absolutePath = `/characters/${character}`;
-                                return (
-                                    <Link
-                                        to={absolutePath}
-                                        key={id}
-                                        // className={""}
-                                        // aria-current={isActive ? "page" : undefined}
-                                    >
-                                        <div className="m-2 rounded-md bg-dark-300 p-2">
-                                            <h3 className="mt-0">
-                                                {capitalize(character.replace("character-", "").replace("~", " "))}
-                                            </h3>
-                                            <div className="m-1 flex flex-row p-1">
-                                                {toPillElement("Path!", " ")}
-                                                {toPillElement("Path!", " ")}
-                                                {toPillElement("Path!", " ")}
-                                            </div>
-                                            Level: 1?
-                                        </div>
-                                    </Link>
-                                );
-                            })}
+                        <div className="grid-cols-subgrid col-span-3 grid">
+                            <div className="grid grid-cols-2">
+                                {allSavedCharacters?.map((character: string, id: number) => {
+                                    const absolutePath = `/characters/${character}`;
+                                    const fastloadCharacter = getFastloadChar(character);
+                                    console.log(character);
+                                    return (
+                                        <>
+                                            {fastloadCharacter.name != "all" && (
+                                                <Link
+                                                    to={absolutePath}
+                                                    key={id}
+                                                    // className={"col-start-2"}
+                                                    // aria-current={isActive ? "page" : undefined}
+                                                >
+                                                    <div className="m-2 rounded-md bg-dark-300 p-2">
+                                                        <h3 className="mt-0">{capitalize(fastloadCharacter.name)}</h3>
+                                                        <div className="m-1 flex flex-row items-center justify-center p-1">
+                                                            {toPillElement(fastloadCharacter.paths[0], " ")}
+                                                            {toPillElement(fastloadCharacter.paths[1], " ")}
+                                                            {fastloadCharacter.paths[2] != "🔒 Locked until Lvl 3 🔒" &&
+                                                                toPillElement(fastloadCharacter.paths[2], " ")}
+                                                        </div>
+                                                        Level: {fastloadCharacter.level}
+                                                    </div>
+                                                </Link>
+                                            )}
+                                        </>
+                                    );
+                                })}
+                            </div>
                         </div>
                     </div>
                 </div>

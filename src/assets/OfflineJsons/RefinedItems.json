@@ -475,7 +475,7 @@
     {
         "name": "medkit",
         "description": "",
-        "effect": "Spend ⚂ and 1 Strain; Heal a creature within 1 tile of you 2+[BODY or MIND].",
+        "effect": "Spend ⚂ and 1 Strain; Heal a creature you touch 2+[BODY or MIND].",
         "upgrades": [],
         "tags": "tool, medicine",
         "rarity": "common",

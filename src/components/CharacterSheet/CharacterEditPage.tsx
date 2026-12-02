@@ -8,11 +8,15 @@ import EditStats from "./CharacterBuilder/EditAndLevelupBits/EditStats";
 import toast from "react-hot-toast";
 import { useSpells } from "../../hooks/useSpells";
 import { useTraits } from "../../hooks/useTraits";
-import { titleCase } from "../../util/textFormatting";
+import { capitalize, titleCase } from "../../util/textFormatting";
 import Statblock from "../CreaturesPages/Parts/StatblockPart";
 import ArtCard from "../SpellsPages/SpellCardStuff/artCard";
 import TraitCard from "../TraitsPages/TraitCardStuff/traitCard";
 import SwapPopupPart from "./CharacterBuilder/Parts/SwapPopupPart";
+import path from "node:path";
+import { PlusIcon } from "@heroicons/react/24/outline";
+import pathJson from "../../assets/OfflineJsons/paths.json";
+import PathGrabber from "./CharacterBuilder/EditAndLevelupBits/PathGrabber";
 
 type statline = "" | "body" | "mind" | "soul" | "arcana" | "charm" | "finesse" | "nature";
 
@@ -61,6 +65,7 @@ export default function CharacterEditPage() {
     const [showEditStats, setShowEditStats] = useState(false);
     const [showEditTraits, setShowEditTraits] = useState(false);
     const [showEditArts, setShowEditArts] = useState(false);
+    const [showPaths, setShowPaths] = useState(false);
 
     const [chosenTraits, setChosenTraits] = useState<Array<Trait>>(Array<Trait>(player.traits.length));
     const [chosenArts, setChosenArts] = useState<Array<Spell>>(Array<Spell>(player.arts.length));
@@ -156,6 +161,42 @@ export default function CharacterEditPage() {
         window.localStorage.setItem(`character-${player.name.toLowerCase().replace(" ", "~")}`, JSON.stringify(player));
     }, [player]);
 
+    function pickingTraits(id: number) {
+        const lookingTraits = allTraits.filter((trait) => {
+            let hasPath = false;
+            const tier = Math.round(0.39 * id + 0.5).toString(); // (1,1,1,2,2,2,3,3,4,4,5)
+            player.paths.forEach((path) => {
+                // Not already picked, and has the req path.
+                hasPath =
+                    !player.traits.includes(trait.name.toLowerCase()) &&
+                    (hasPath || trait.req?.toString().includes(path.toLowerCase() + " " + tier));
+            });
+            return hasPath;
+        });
+        setPickingLook(lookingTraits);
+        setPicking(id);
+        setShowEditTraits(true);
+    }
+
+    function pickingArts(id: number) {
+        const lookingArts = allSpells.filter((spell) => {
+            let hasPath = false;
+            const tier = Math.max(1, Math.round(0.39 * (id - 2) + 0.5)); // (1,1,1,2,2,2,3,3,4,4,5)
+            console.log(tier);
+
+            // Not already picked, and has the req path.
+            hasPath = !player.arts.includes(spell.name.toLowerCase());
+            hasPath = hasPath && spell.level == tier;
+            hasPath = hasPath && player.paths.includes(spell.stat.toLowerCase());
+
+            return hasPath;
+        });
+        // console.log(lookingArts);
+        setPickingLook(lookingArts);
+        setPicking(id);
+        setShowEditArts(true);
+    }
+
     return (
         <div className="">
             {/* <Popup
@@ -216,7 +257,53 @@ export default function CharacterEditPage() {
                 location={picking}
             />
 
+            <PathGrabber
+                player={player}
+                setPlayer={setPlayer}
+                open={showPaths}
+                setOpen={setShowPaths}
+                pathID={picking}
+            />
+
+            {/* Top Bar */}
             <div className="m-2 flex flex-row items-center justify-end rounded-md bg-dark-400 p-2">
+                <div className="flex flex-row items-center justify-center font-bold">
+                    Level:
+                    <input
+                        type="number"
+                        className="m-2 flex h-9 w-16 flex-row rounded-lg p-2 shadow-md"
+                        value={player.level}
+                        min="1"
+                        max="10"
+                        onChange={(e) => {
+                            const lvl = parseInt(e.target.value);
+
+                            let choices = player.choices;
+                            choices.fill("", lvl + 5); //
+
+                            let paths = player.paths;
+                            if (lvl < 3) {
+                                paths[2] = "🔒 Locked until Lvl 3 🔒";
+                            }
+
+                            let traitsSubset = player.traits;
+                            traitsSubset.length = lvl + 1;
+
+                            let artsSubset = player.arts;
+                            artsSubset.length = lvl + 3;
+
+                            setPlayer({
+                                ...player,
+                                level: lvl,
+                                choices: choices,
+                                paths: paths,
+                                traits: traitsSubset,
+                                arts: artsSubset,
+                            });
+                        }}
+                    />
+                </div>
+
                 <Link to={`/characters/${character}`}>
                     <Button
                         className="m-1 ml-3 border-2 border-solid border-medicine-400"
@@ -229,6 +316,30 @@ export default function CharacterEditPage() {
 
             {player.name != "all" && (
                 <>
+                    {/* Paths */}
+                    <div className="center flex flex-row rounded-md bg-dark-400">
+                        {player.paths.map((pathName: string, id: number) => {
+                            const path = pathJson.find((p) => {
+                                return p.name == pathName;
+                            });
+                            return (
+                                <div
+                                    key={id}
+                                    className={`m-2 rounded-md p-2 text-lg font-bold md:text-xl bg-${path ? path?.color : "dark-300"} 
+                                    ${player.level >= 3 || id != 2 ? "clickable" : ""}`}
+                                    onClick={() => {
+                                        if (player.level >= 3 || id != 2) {
+                                            setPicking(id);
+                                            setShowPaths(true);
+                                        }
+                                    }}
+                                >
+                                    {path ? `${path.icon} ${capitalize(path.name)} ${path.icon}` : `${pathName}`}
+                                </div>
+                            );
+                        })}
+                    </div>
+                    {/* Stats */}
                     <div className="flex items-center justify-center">
                         <Statblock
                             player={player}
@@ -253,38 +364,40 @@ export default function CharacterEditPage() {
                         {player.traits.map((trait: string, id: number) => {
                             return (
                                 <div key={id}>
-                                    <TraitCard
-                                        _trait={
-                                            allTraits.filter((t) => {
-                                                // if (player.traits.includes(t.name)) console.log(t.name);
-                                                return t.name == trait;
-                                            })[0]
-                                        }
-                                        static={false}
-                                        action={{
-                                            label: "Swap",
-                                            variant: "arcana",
-                                            onClick: () => {
-                                                const lookingTraits = allTraits.filter((trait) => {
-                                                    let hasPath = false;
-                                                    const tier = Math.round(0.39 * id + 0.5).toString(); // (1,1,1,2,2,2,3,3,4,4,5)
-                                                    player.paths.forEach((path) => {
-                                                        // Not already picked, and has the req path.
-                                                        hasPath =
-                                                            !player.traits.includes(trait.name.toLowerCase()) &&
-                                                            (hasPath ||
-                                                                trait.req
-                                                                    ?.toString()
-                                                                    .includes(path.toLowerCase() + " " + tier));
-                                                    });
-                                                    return hasPath;
-                                                });
-                                                setPickingLook(lookingTraits);
-                                                setPicking(id);
-                                                setShowEditTraits(true);
-                                            },
-                                        }}
-                                    />
+                                    <>
+                                        {(!player.traits[id] || player.traits[id] == "") && (
+                                            <div
+                                                className="clickable m-4 flex w-48
+                                    flex-col items-center justify-center rounded-md border-2 border-solid border-body-700/10 
+                                    bg-dark-300 p-2"
+                                                onClick={() => {
+                                                    pickingTraits(id);
+                                                }}
+                                            >
+                                                Pick a T{Math.round(0.39 * id + 0.5)} Trait
+                                                <PlusIcon className="h-12 w-12" />
+                                            </div>
+                                        )}
+                                        {player.traits[id] && player.traits[id] != "" && (
+                                            <TraitCard
+                                                _trait={
+                                                    allTraits.filter((t) => {
+                                                        // if (player.traits.includes(t.name)) console.log(t.name);
+                                                        return t.name == trait;
+                                                    })[0]
+                                                }
+                                                static={false}
+                                                action={{
+                                                    label: "Swap",
+                                                    variant: "arcana",
+                                                    onClick: () => {
+                                                        // console.log(player.traits[id-1]);
+                                                        pickingTraits(id);
+                                                    },
+                                                }}
+                                            />
+                                        )}
+                                    </>
                                 </div>
                             );
                         })}
@@ -299,38 +412,39 @@ export default function CharacterEditPage() {
                         <div className="col-span-2 flex flex-col gap-2">
                             {player.arts.map((art: string, id: number) => {
                                 return (
-                                    <ArtCard
-                                        key={id}
-                                        _spell={
-                                            allSpells.filter((a) => {
-                                                return art == a.name;
-                                            })[0]
-                                        }
-                                        _className="m-0"
-                                        action={{
-                                            label: "Swap",
-                                            variant: "arcana",
-                                            onClick: () => {
-                                                const lookingArts = allSpells.filter((spell) => {
-                                                    let hasPath = false;
-
-                                                    const tier = Math.max(1, Math.round(0.39 * (id - 2) + 0.5)); // (1,1,1,2,2,2,3,3,4,4,5)
-
-                                                    // Not already picked, and has the req path.
-                                                    hasPath = !player.arts.includes(spell.name.toLowerCase());
-                                                    hasPath = hasPath && spell.level == tier;
-                                                    hasPath =
-                                                        hasPath && player.paths.includes(spell.stat.toLowerCase());
-
-                                                    return hasPath;
-                                                });
-                                                console.log(lookingArts);
-                                                setPickingLook(lookingArts);
-                                                setPicking(id);
-                                                setShowEditArts(true);
-                                            },
-                                        }}
-                                    />
+                                    <div key={id}>
+                                        {player.arts[id] && player.arts[id] != "" && (
+                                            <ArtCard
+                                                key={id}
+                                                _spell={
+                                                    allSpells.filter((a) => {
+                                                        return art == a.name;
+                                                    })[0]
+                                                }
+                                                _className="m-0"
+                                                action={{
+                                                    label: "Swap",
+                                                    variant: "arcana",
+                                                    onClick: () => {
+                                                        pickingArts(id);
+                                                    },
+                                                }}
+                                            />
+                                        )}
+                                        {(player.arts[id] == "" || !player.arts[id]) && (
+                                            <div
+                                                className="clickable m-4 flex w-48
+                                            flex-col items-center justify-center rounded-md border-2 border-solid border-body-700/10 
+                                            bg-dark-300 p-2"
+                                                onClick={() => {
+                                                    pickingArts(id);
+                                                }}
+                                            >
+                                                Pick a T{Math.round(0.39 * (id - 2) + 0.5)} Art
+                                                <PlusIcon className="h-12 w-12" />
+                                            </div>
+                                        )}
+                                    </div>
                                 );
                             })}
                         </div>
