@@ -196,33 +196,35 @@ export default function LevelUp({
                     {chosenStats && tempPlayer && (
                         <>
                             {/* Paths */}
-                            <div className="center m-2 flex flex-col rounded-md bg-dark-400 p-2">
-                                <h2>Unlocked a New Path</h2>
-                                <div className="flex flex-row">
-                                    {player.paths.map((pathName: string, id: number) => {
-                                        const path = pathJson.find((p) => {
-                                            return p.name == pathName;
-                                        });
-                                        return (
-                                            <div
-                                                key={id}
-                                                className={`m-2 rounded-md p-2 text-lg font-bold md:text-xl bg-${path ? path?.color : "dark-300"} 
+                            {tempPlayer.level == 3 && (
+                                <div className="center m-2 flex flex-col rounded-md bg-dark-400 p-2">
+                                    <h2>Unlocked a New Path</h2>
+                                    <div className="flex flex-row">
+                                        {player.paths.map((pathName: string, id: number) => {
+                                            const path = pathJson.find((p) => {
+                                                return p.name == pathName;
+                                            });
+                                            return (
+                                                <div
+                                                    key={id}
+                                                    className={`m-2 rounded-md p-2 text-lg font-bold md:text-xl bg-${path ? path?.color : "dark-300"} 
                                                 ${id == 2 ? "clickable" : ""}`}
-                                                onClick={() => {
-                                                    if (id == 2) {
-                                                        setPicking(id);
-                                                        setShowPaths(true);
-                                                    }
-                                                }}
-                                            >
-                                                {path
-                                                    ? `${path.icon} ${capitalize(path.name)} ${path.icon}`
-                                                    : `${pathName}`}
-                                            </div>
-                                        );
-                                    })}
+                                                    onClick={() => {
+                                                        if (id == 2) {
+                                                            setPicking(id);
+                                                            setShowPaths(true);
+                                                        }
+                                                    }}
+                                                >
+                                                    {path
+                                                        ? `${path.icon} ${capitalize(path.name)} ${path.icon}`
+                                                        : `${pathName}`}
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
                                 </div>
-                            </div>
+                            )}
 
                             {/* Combat dice increase on Even lvls only */}
                             {tempPlayer.level % 2 == 0 && (
