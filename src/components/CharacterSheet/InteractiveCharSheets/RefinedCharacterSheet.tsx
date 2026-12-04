@@ -536,6 +536,7 @@ There is a link above for what a Story is!"
                                             <ItemCard
                                                 _item={foundItem}
                                                 showUpgrades={false}
+                                                static={false}
                                             />
                                         </div>
                                     );

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { playerCharacterType } from "../../../types/playerCharacterType";
 import { Button } from "../../ui/Button/Button";
 import DicePopup from "../../ui/Popups/dicePopup";

@@ -119,12 +119,7 @@ export default function ArtCard({
                         remarkPlugins={[remarkGfm]}
                         rehypePlugins={[rehypeRaw]}
                         components={{
-                            ul: ({ ...props }) => (
-                                <ul
-                                    className="md_list"
-                                    {...props}
-                                />
-                            ),
+                            ul: ({ children }) => <ul className="md_list">{children}</ul>,
                         }}
                         className="text-left"
                     >
