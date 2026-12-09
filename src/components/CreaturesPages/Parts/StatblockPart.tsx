@@ -12,6 +12,7 @@ import dice5 from "../../../assets/IconSVGs/dice/dice-f-5.svg";
 import dice6 from "../../../assets/IconSVGs/dice/dice-f-6.svg";
 
 const diceFaces = [dice1, dice2, dice3, dice4, dice5, dice6];
+const maxLockedDice = 1;
 const staticStatClassName = "rounded-xl px-1.5 py-2 font-semibold";
 
 type Props = {
@@ -36,8 +37,19 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
     const [diceBonus, setDiceBonus] = useState(0);
 
     const [openDmg, setOpenDmg] = useState(false);
+    const [openLocked, setOpenLocked] = useState(false);
 
-    const lockedDice = (player.calculatedStats.lockedDiceValues ?? []).filter((v) => v >= 1 && v <= 6);
+    const lockedDice = (player.calculatedStats.lockedDiceValues ?? [])
+        .filter((v) => v >= 1 && v <= 6)
+        .slice(0, maxLockedDice);
+    const lockedDiceSlots = Array.from({ length: maxLockedDice }, (_, i) => lockedDice[i]);
+
+    function setLockedDice(values: number[]) {
+        setPlayer({
+            ...player,
+            calculatedStats: { ...player.calculatedStats, lockedDiceValues: values },
+        });
+    }
     // const [yep, setYep] = useState(0);
 
     // useEffect(() => {
@@ -105,6 +117,35 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
                         player={player}
                         setPlayer={setPlayer}
                     />
+                }
+            />
+
+            <Popup
+                displayedContentName={"Locked Dice"}
+                isOpen={openLocked}
+                setIsOpen={setOpenLocked}
+                isSmol={true}
+                displayedContent={
+                    <div className="m-2 grid grid-cols-3 grid-rows-2 gap-2 rounded-md bg-dark-300 p-2">
+                        {diceFaces.map((face, i) => (
+                            <button
+                                key={i}
+                                type="button"
+                                className="clickable"
+                                aria-label={`Lock a ${i + 1}`}
+                                onClick={() => {
+                                    setLockedDice([...lockedDice, i + 1]);
+                                    setOpenLocked(false);
+                                }}
+                            >
+                                <img
+                                    src={face}
+                                    alt=""
+                                    className="h-full w-full"
+                                />
+                            </button>
+                        ))}
+                    </div>
                 }
             />
 
@@ -203,17 +244,30 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
                             className="flex flex-col items-center justify-center gap-2 rounded-md bg-dark-300 p-2"
                             title="Locked dice"
                         >
-                            {lockedDice.length > 0 ? (
-                                lockedDice.map((value, i) => (
-                                    <img
+                            {lockedDiceSlots.map((value, i) =>
+                                value ? (
+                                    <button
                                         key={i}
-                                        src={diceFaces[value - 1]}
-                                        alt={`Locked ${value}`}
-                                        className="h-12 w-12 md:h-16 md:w-16"
+                                        type="button"
+                                        className="clickable"
+                                        aria-label={`Remove locked ${value}`}
+                                        onClick={() => setLockedDice(lockedDice.filter((_, j) => j !== i))}
+                                    >
+                                        <img
+                                            src={diceFaces[value - 1]}
+                                            alt={`Locked ${value}`}
+                                            className="h-12 w-12 md:h-16 md:w-16"
+                                        />
+                                    </button>
+                                ) : (
+                                    <button
+                                        key={i}
+                                        type="button"
+                                        className="clickable h-12 w-12 rounded-lg border-4 border-dashed border-dark-600 md:h-16 md:w-16"
+                                        aria-label="Lock a dice"
+                                        onClick={() => setOpenLocked(true)}
                                     />
-                                ))
-                            ) : (
-                                <div className="h-12 w-12 rounded-lg border-4 border-dashed border-dark-600 md:h-16 md:w-16" />
+                                )
                             )}
                         </div>
                     </div>
