@@ -272,14 +272,19 @@ export default function Statblock({
                                         <img
                                             src={diceFaces[value - 1]}
                                             alt={`Locked ${value}`}
-                                            className="h-12 w-12 md:h-16 md:w-16"
+                                            className={`h-${14 - Math.ceil(maxLockedDice / 2) * 2} w-${14 - Math.ceil(maxLockedDice / 2) * 2} 
+                                                md:h-${18 - Math.ceil(maxLockedDice / 2) * 2} md:w-${18 - Math.ceil(maxLockedDice / 2) * 2}`}
                                         />
                                     </button>
                                 ) : (
                                     <button
                                         key={i}
                                         type="button"
-                                        className="clickable h-12 w-12 rounded-lg border-4 border-dashed border-dark-600 md:h-16 md:w-16"
+                                        className={cn(
+                                            "clickable rounded-lg border-4 border-dashed border-dark-600",
+                                            `h-${14 - Math.ceil(maxLockedDice / 2) * 2} w-${14 - Math.ceil(maxLockedDice / 2) * 2} 
+                                            md:h-${18 - Math.ceil(maxLockedDice / 2) * 2} md:w-${18 - Math.ceil(maxLockedDice / 2) * 2}`
+                                        )}
                                         aria-label="Lock a dice"
                                         onClick={() => {
                                             setPicking(i);
