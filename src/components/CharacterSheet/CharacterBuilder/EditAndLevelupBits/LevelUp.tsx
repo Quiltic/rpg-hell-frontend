@@ -4,7 +4,7 @@ import { changeItemInArray } from "../../../../util/creatureHelpers";
 import { useState, useEffect } from "react";
 import Popup from "../../../ui/Popups/Popup";
 import { Disclosure, Switch } from "@headlessui/react";
-import { playerCharacterType } from "../../../../types/playerCharacterType";
+import { getNumCombatDice, playerCharacterType } from "../../../../types/playerCharacterType";
 import { Button } from "../../../ui/Button/Button";
 import { cn } from "../../../../styling/utilites";
 import ArtCard from "../../../SpellsPages/SpellCardStuff/artCard";
@@ -196,38 +196,40 @@ export default function LevelUp({
                     {chosenStats && tempPlayer && (
                         <>
                             {/* Paths */}
-                            <div className="center m-2 flex flex-col rounded-md bg-dark-400 p-2">
-                                <h2>Unlocked a New Path</h2>
-                                <div className="flex flex-row">
-                                    {player.paths.map((pathName: string, id: number) => {
-                                        const path = pathJson.find((p) => {
-                                            return p.name == pathName;
-                                        });
-                                        return (
-                                            <div
-                                                key={id}
-                                                className={`m-2 rounded-md p-2 text-lg font-bold md:text-xl bg-${path ? path?.color : "dark-300"} 
+                            {tempPlayer.level == 3 && (
+                                <div className="center m-2 flex flex-col rounded-md bg-dark-400 p-2">
+                                    <h2>Unlocked a New Path</h2>
+                                    <div className="flex flex-row">
+                                        {player.paths.map((pathName: string, id: number) => {
+                                            const path = pathJson.find((p) => {
+                                                return p.name == pathName;
+                                            });
+                                            return (
+                                                <div
+                                                    key={id}
+                                                    className={`m-2 rounded-md p-2 text-lg font-bold md:text-xl bg-${path ? path?.color : "dark-300"} 
                                                 ${id == 2 ? "clickable" : ""}`}
-                                                onClick={() => {
-                                                    if (id == 2) {
-                                                        setPicking(id);
-                                                        setShowPaths(true);
-                                                    }
-                                                }}
-                                            >
-                                                {path
-                                                    ? `${path.icon} ${capitalize(path.name)} ${path.icon}`
-                                                    : `${pathName}`}
-                                            </div>
-                                        );
-                                    })}
+                                                    onClick={() => {
+                                                        if (id == 2) {
+                                                            setPicking(id);
+                                                            setShowPaths(true);
+                                                        }
+                                                    }}
+                                                >
+                                                    {path
+                                                        ? `${path.icon} ${capitalize(path.name)} ${path.icon}`
+                                                        : `${pathName}`}
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
                                 </div>
-                            </div>
+                            )}
 
                             {/* Combat dice increase on Even lvls only */}
                             {tempPlayer.level % 2 == 0 && (
                                 <div className="center m-2 flex flex-col rounded-md bg-dark-300 p-2">
-                                    <h2 className="mt-0">{`Combat Dice Increase: ${Math.floor((tempPlayer.level - 1) / 2) + 4} → ${Math.floor(tempPlayer.level / 2) + 4}`}</h2>
+                                    <h2 className="mt-0">{`Combat Dice Increase: ${getNumCombatDice({ level: tempPlayer.level - 1 })} → ${getNumCombatDice(tempPlayer)}`}</h2>
                                 </div>
                             )}
 

@@ -15,6 +15,7 @@ import Popup from "../../ui/Popups/Popup";
 import { capitalize } from "../../../util/textFormatting";
 import { isElementOfType } from "react-dom/test-utils";
 import { eApiClass } from "../../../types/ApiClassUnions";
+import { getNumCombatDice } from "../../../types/playerCharacterType";
 
 const blank_displayedCreature = {
     name: "",
@@ -883,12 +884,12 @@ export default function PinnedCharSheet({
                                     onClick={() => {
                                         setOpenDice(true);
                                         setDiceBonus(0);
-                                        setDice(new Array(4 + Math.floor(curCreature.level / 2)).fill(1));
+                                        setDice(new Array(getNumCombatDice(curCreature)).fill(1));
                                     }}
                                 >
                                     CD:
                                     <div className="flex flex-row items-center justify-center font-bold">
-                                        {4 + Math.floor(curCreature.level / 2)}
+                                        {getNumCombatDice(curCreature)}
                                     </div>
                                 </div>
 

@@ -173,6 +173,8 @@ export default function RefinedCharacterSheet({ player: player, setPlayer: setPl
 
             curHp: player.calculatedStats.curHp,
             curStrain: player.calculatedStats.curStrain,
+
+            lockedDiceValues: player.calculatedStats.lockedDiceValues,
         };
 
         items
@@ -536,6 +538,7 @@ There is a link above for what a Story is!"
                                             <ItemCard
                                                 _item={foundItem}
                                                 showUpgrades={false}
+                                                static={false}
                                             />
                                         </div>
                                     );
