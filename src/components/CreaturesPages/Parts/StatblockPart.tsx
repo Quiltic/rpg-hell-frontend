@@ -33,6 +33,7 @@ type InterativeStatProps = {
     subStat?: boolean;
     absolute?: boolean;
     useDamage?: boolean;
+    useCombatDice?: boolean;
 };
 
 export default function Statblock({
@@ -83,6 +84,7 @@ export default function Statblock({
         subStat = false,
         absolute = false,
         useDamage = false,
+        useCombatDice = false,
     }: InterativeStatProps) {
         return (
             <div
@@ -94,6 +96,10 @@ export default function Statblock({
                 onClick={() => {
                     if (useDamage) {
                         setOpenDmg(true);
+                    } else if (useCombatDice) {
+                        setDiceBonus(0);
+                        setDice(Array(statValue).fill(1));
+                        setOpenDice(true);
                     } else {
                         setDiceBonus(statValue);
                         setDice([1]);
@@ -250,9 +256,14 @@ export default function Statblock({
                                 subStat
                                 absolute
                             />
-                            <div className={staticStatClassName + " bg-body-400"}>
-                                Combat Dice {getNumCombatDice(player)}
-                            </div>
+                            <InteractableStat
+                                statValue={getNumCombatDice(player)}
+                                statName="Combat Dice"
+                                statClassName="bg-body-400"
+                                subStat
+                                useCombatDice
+                                absolute
+                            />
                         </div>
 
                         {/* Locked Dice */}

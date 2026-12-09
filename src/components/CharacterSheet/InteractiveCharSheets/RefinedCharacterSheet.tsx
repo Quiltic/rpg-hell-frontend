@@ -299,9 +299,9 @@ export default function RefinedCharacterSheet({ player: player, setPlayer: setPl
                     <Statblock
                         player={player}
                         setPlayer={setPlayer}
-                        setIsOpen={setOpenDice}
+                        setOpenDice={setOpenDice}
                         setDice={setDice}
-                        setBonus={setDiceBonus}
+                        setDiceBonus={setDiceBonus}
                     />
                     {/* Tabs -> Dice/Dmg */}
                     <Tab.Group
