@@ -173,6 +173,8 @@ export default function RefinedCharacterSheet({ player: player, setPlayer: setPl
 
             curHp: player.calculatedStats.curHp,
             curStrain: player.calculatedStats.curStrain,
+
+            lockedDiceValues: player.calculatedStats.lockedDiceValues,
         };
 
         items

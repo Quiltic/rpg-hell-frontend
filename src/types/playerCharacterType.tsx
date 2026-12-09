@@ -20,6 +20,8 @@ export type playerCharacterType = {
         curHp: number;
         maxStrain: number;
         curStrain: number;
+
+        lockedDiceValues: number[];
     };
     items: Array<string>; // any number of items, auto lookup if short, otherwise its "Name - description" as made by player
 
@@ -32,3 +34,15 @@ export type playerCharacterType = {
     notes: string;
     choices: Array<string>; // We only care about the choices you made for stats. Items are changeable and Arts/Traits are just most recent.
 };
+
+/**
+ * @param player - anything with a level, usually a `playerCharacterType`
+ * @returns the number of combat dice (level / 2) + 4
+ * @example
+ * ```typescript
+ * getNumCombatDice({ level: 4 }); // 6
+ * ```
+ */
+export function getNumCombatDice(player: Pick<playerCharacterType, "level">): number {
+    return Math.floor(player.level / 2) + 4;
+}

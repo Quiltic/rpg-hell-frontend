@@ -6,6 +6,7 @@ import TraitCard from "../../TraitsPages/TraitCardStuff/traitCard";
 import ArtCard from "../../SpellsPages/SpellCardStuff/artCard";
 import DicePopup from "../../ui/Popups/dicePopup";
 import { capitalize } from "../../../util/textFormatting";
+import { getNumCombatDice } from "../../../types/playerCharacterType";
 
 const exampleDisplayedCreature = {
     name: "",
@@ -427,12 +428,12 @@ export default function ExampleCharSheet({
                                     onClick={() => {
                                         setOpenDice(true);
                                         setDiceBonus(0);
-                                        setDice(new Array(4 + Math.floor(curLvl / 2)).fill(1));
+                                        setDice(new Array(getNumCombatDice({ level: curLvl })).fill(1));
                                     }}
                                 >
                                     CD:
                                     <div className="flex flex-row items-center justify-center font-bold">
-                                        {4 + Math.floor(curLvl / 2)}
+                                        {getNumCombatDice({ level: curLvl })}
                                     </div>
                                 </div>
 

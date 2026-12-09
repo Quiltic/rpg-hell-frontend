@@ -4,7 +4,7 @@ import { changeItemInArray } from "../../../../util/creatureHelpers";
 import { useState, useEffect } from "react";
 import Popup from "../../../ui/Popups/Popup";
 import { Disclosure, Switch } from "@headlessui/react";
-import { playerCharacterType } from "../../../../types/playerCharacterType";
+import { getNumCombatDice, playerCharacterType } from "../../../../types/playerCharacterType";
 import { Button } from "../../../ui/Button/Button";
 import { cn } from "../../../../styling/utilites";
 import ArtCard from "../../../SpellsPages/SpellCardStuff/artCard";
@@ -229,7 +229,7 @@ export default function LevelUp({
                             {/* Combat dice increase on Even lvls only */}
                             {tempPlayer.level % 2 == 0 && (
                                 <div className="center m-2 flex flex-col rounded-md bg-dark-300 p-2">
-                                    <h2 className="mt-0">{`Combat Dice Increase: ${Math.floor((tempPlayer.level - 1) / 2) + 4} → ${Math.floor(tempPlayer.level / 2) + 4}`}</h2>
+                                    <h2 className="mt-0">{`Combat Dice Increase: ${getNumCombatDice({ level: tempPlayer.level - 1 })} → ${getNumCombatDice(tempPlayer)}`}</h2>
                                 </div>
                             )}
 

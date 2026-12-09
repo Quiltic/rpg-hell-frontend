@@ -42,6 +42,8 @@ const blankPC: playerCharacterType = {
         curHp: 0,
         maxStrain: 0,
         curStrain: 0,
+
+        lockedDiceValues: [0],
     },
     items: ["$ - 1 bag", "bandage"], // any number of items, auto lookup if short, otherwise its "Name - description" as made by player
 

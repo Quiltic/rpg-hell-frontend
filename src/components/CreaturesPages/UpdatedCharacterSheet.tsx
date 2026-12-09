@@ -5,13 +5,7 @@ import useApi from "../../hooks/useApi";
 import { Creature, Item, Spell, Trait } from "../../client";
 import { sortArrayByReqs, sortItems } from "../../util/sortingTools";
 import { classNames, getNames } from "../../util/tableTools";
-import {
-    createItemLines,
-    createTraitLines,
-    dictionaryItems,
-    sumTags,
-    upgradeItem,
-} from "../../util/creatureHelpers";
+import { createItemLines, createTraitLines, dictionaryItems, sumTags, upgradeItem } from "../../util/creatureHelpers";
 import { useSpells } from "../../hooks/useSpells";
 import { useTraits } from "../../hooks/useTraits";
 import { useItems } from "../../hooks/useItems";
@@ -22,15 +16,10 @@ import { list } from "postcss";
 import TraitCardHolder from "../RulebookPages/TraitCardStuff/traitCardHolder";
 import TraitsTablePage from "../TraitsPages/TraitsTablePage";
 import { eApiClass } from "../../types/ApiClassUnions";
+import { getNumCombatDice } from "../../types/playerCharacterType";
 import Search from "../search/Search";
 
-import {
-    FunnelIcon,
-    MagnifyingGlassIcon,
-    XMarkIcon,
-    UserIcon,
-    PlusIcon,
-} from "@heroicons/react/20/solid";
+import { FunnelIcon, MagnifyingGlassIcon, XMarkIcon, UserIcon, PlusIcon } from "@heroicons/react/20/solid";
 import ItemsTable from "../ItemPages/ItemsTable";
 import Popup from "../ui/Popups/Popup";
 import SearchGroup from "../search/SearchGroup";
@@ -117,14 +106,10 @@ export default function UpdatedCharacterSheet({
 
     // Startup stat update
     useEffect(() => {
-        let hpBonus = displayedCreature.traits.includes("hearty")
-            ? displayedCreature.body
-            : 0;
+        let hpBonus = displayedCreature.traits.includes("hearty") ? displayedCreature.body : 0;
 
         let startingStrain = Math.ceil(
-            displayedCreature.soul * 4 +
-                displayedCreature.mind * 3 +
-                displayedCreature.body * 2
+            displayedCreature.soul * 4 + displayedCreature.mind * 3 + displayedCreature.body * 2
         );
 
         if (displayedCreature.traits.includes("blood magic")) {
@@ -147,17 +132,13 @@ export default function UpdatedCharacterSheet({
         setMaxHealth(maxHealth);
 
         if (itemsList.length > 0) {
-            let tempItems = dictionaryItems(
-                getNames(displayedCreature.items, itemsList) as Item[]
-            );
+            let tempItems = dictionaryItems(getNames(displayedCreature.items, itemsList) as Item[]);
             tempItems = upgradeItem(tempItems, displayedCreature.augments);
             const itemTags = sumTags(tempItems);
             setItems(Object.values(tempItems));
 
             const tempArmor =
-                ("armor" in itemTags
-                    ? itemTags["armor"] * displayedCreature.level
-                    : 0) +
+                ("armor" in itemTags ? itemTags["armor"] * displayedCreature.level : 0) +
                 ("heavy armor" in itemTags
                     ? itemTags["heavy armor"] * displayedCreature.level +
                       4 * displayedCreature.body +
@@ -187,9 +168,7 @@ export default function UpdatedCharacterSheet({
             // console.log(tempItems,itemTags)
         }
         if (traitsList.length > 0) {
-            setTraits(
-                getNames(displayedCreature.traits, traitsList) as Trait[]
-            );
+            setTraits(getNames(displayedCreature.traits, traitsList) as Trait[]);
             // console.log(getNames(displayedCreature.traits, traitsList) as Trait[])
         }
     }, [displayedCreature, itemsList, traitsList]);
@@ -207,13 +186,7 @@ export default function UpdatedCharacterSheet({
             let actives: any[] = [];
             let passives: any[] = [];
 
-            const itemCheckList = [
-                "weapon",
-                "grenade",
-                "throwable",
-                "potion",
-                "medicine",
-            ];
+            const itemCheckList = ["weapon", "grenade", "throwable", "potion", "medicine"];
 
             let isactive = false;
 
@@ -242,8 +215,7 @@ export default function UpdatedCharacterSheet({
 
             traits.forEach((trait) => {
                 if (!traitCheckList.includes(trait.name.toLowerCase())) {
-                    if (trait.effect.toLowerCase().includes("spend"))
-                        actives.push(trait);
+                    if (trait.effect.toLowerCase().includes("spend")) actives.push(trait);
                     else passives.push(trait);
                 }
             });
@@ -254,8 +226,7 @@ export default function UpdatedCharacterSheet({
     }, [traits]);
 
     function getTraitCost(traitEffect: string) {
-        const strain =
-            traitEffect.match(/spend\s.*([0-9]+)\sstrain/i)?.[1] || "";
+        const strain = traitEffect.match(/spend\s.*([0-9]+)\sstrain/i)?.[1] || "";
         const dice = traitEffect.match(/spend\s(#*)/i)?.[1] || "";
         return strain.concat(dice != "" && strain != "" ? ", " : "", dice);
     }
@@ -299,16 +270,13 @@ export default function UpdatedCharacterSheet({
                     <div className="">
                         <div className="m-2 rounded-lg bg-dark-400 p-2">
                             <div className="rounded-lg bg-dark-300 p-2 text-lg">
-                                Doing this action will reset your Health, Armor,
-                                Ward, Dodge, and Strain.
+                                Doing this action will reset your Health, Armor, Ward, Dodge, and Strain.
                             </div>
                         </div>
                         <div className="m-2 grid grid-cols-4 rounded-lg bg-dark-400">
                             <Button
                                 variant={"nature"}
-                                className={
-                                    "m-2 grid grid-cols-1 rounded-lg rounded-lg bg-nature p-2"
-                                }
+                                className={"m-2 grid grid-cols-1 rounded-lg rounded-lg bg-nature p-2"}
                                 onClick={() => {
                                     resetStats();
                                     setRestPopupOpen(false);
@@ -318,17 +286,14 @@ export default function UpdatedCharacterSheet({
                             </Button>
                             <Button
                                 variant={"medicine"}
-                                className={
-                                    "m-2 grid grid-cols-1 rounded-lg rounded-lg bg-medicine p-2"
-                                }
+                                className={"m-2 grid grid-cols-1 rounded-lg rounded-lg bg-medicine p-2"}
                                 onClick={() => {
                                     setRestPopupOpen(false);
                                 }}
                             >
                                 Dont Rest
                             </Button>
-                            <div></div>{" "}
-                            {/* Just a hollow thing for formating. */}
+                            <div></div> {/* Just a hollow thing for formating. */}
                             <Checkbox
                                 isChecked={checkbox}
                                 setIsChecked={setCheckbox}
@@ -346,16 +311,11 @@ export default function UpdatedCharacterSheet({
                 </h2>
 
                 <div className="m-2 grid grid-cols-1 rounded-lg bg-dark-300 p-2">
-                    <div className="grid justify-end text-xs">
-                        Level: {displayedCreature.level}
-                    </div>
+                    <div className="grid justify-end text-xs">Level: {displayedCreature.level}</div>
 
                     <div className="grid justify-end text-xs capitalize">
                         {/* I am so lazy here id rather split then recombine than do something smarter (its 11 pm) */}
-                        {displayedCreature.race
-                            .toString()
-                            .split(",")
-                            .join(", ")}
+                        {displayedCreature.race.toString().split(",").join(", ")}
                     </div>
                 </div>
             </div>
@@ -387,9 +347,7 @@ export default function UpdatedCharacterSheet({
 
                         <Button
                             variant={"soul"}
-                            className={
-                                "rounded-lg bg-soul p-2 text-xl font-bold"
-                            }
+                            className={"rounded-lg bg-soul p-2 text-xl font-bold"}
                             onClick={() => {
                                 openPopup(displayedCreature.soul);
                             }}
@@ -468,22 +426,16 @@ export default function UpdatedCharacterSheet({
                         {/* Armor */}
                         {maxArmor > 0 && (
                             <div className="m-2 flex grid grid-cols-4 items-center justify-end rounded-lg bg-dark-300 p-2">
-                                <div className="flex justify-start font-bold capitalize">
-                                    Armor:
-                                </div>
+                                <div className="flex justify-start font-bold capitalize">Armor:</div>
 
                                 <input
                                     type="number"
                                     className="m-1 mt-1 flex h-9 flex-row justify-end rounded-lg p-2 shadow-md"
                                     value={armor}
                                     min="0"
-                                    onChange={(e) =>
-                                        setArmor(parseInt(e.target.value))
-                                    }
+                                    onChange={(e) => setArmor(parseInt(e.target.value))}
                                 />
-                                <div className="flex justify-start">
-                                    / {maxArmor}
-                                </div>
+                                <div className="flex justify-start">/ {maxArmor}</div>
 
                                 <div className="flex flex-row">
                                     <Button
@@ -508,22 +460,16 @@ export default function UpdatedCharacterSheet({
 
                         {/* Health */}
                         <div className="m-2 flex grid grid-cols-4 items-center justify-end rounded-lg bg-dark-300 p-2">
-                            <div className="flex font-bold capitalize">
-                                Health:
-                            </div>
+                            <div className="flex font-bold capitalize">Health:</div>
 
                             <input
                                 type="number"
                                 className="m-1 mt-1 flex h-9 flex-row justify-end rounded-lg p-2 shadow-md"
                                 value={health}
                                 min="0"
-                                onChange={(e) =>
-                                    setHealth(parseInt(e.target.value))
-                                }
+                                onChange={(e) => setHealth(parseInt(e.target.value))}
                             />
-                            <div className="flex justify-start">
-                                / {maxHealth}
-                            </div>
+                            <div className="flex justify-start">/ {maxHealth}</div>
 
                             <div className="flex flex-row">
                                 <Button
@@ -548,18 +494,14 @@ export default function UpdatedCharacterSheet({
                         {/* Dodge */}
                         {restDodge > 0 && (
                             <div className="m-2 flex grid grid-cols-4 items-center justify-end rounded-lg bg-dark-300 p-2">
-                                <div className="flex font-bold capitalize">
-                                    Dodge:
-                                </div>
+                                <div className="flex font-bold capitalize">Dodge:</div>
 
                                 <input
                                     type="number"
                                     className="m-1 mt-1 flex h-9 flex-row justify-end rounded-lg p-2 shadow-md"
                                     value={dodge}
                                     min="0"
-                                    onChange={(e) =>
-                                        setHealth(parseInt(e.target.value))
-                                    }
+                                    onChange={(e) => setHealth(parseInt(e.target.value))}
                                 />
 
                                 <div></div>
@@ -587,18 +529,14 @@ export default function UpdatedCharacterSheet({
                         {/* Ward */}
                         {restWard > 0 && (
                             <div className="m-2 flex grid grid-cols-4 items-center justify-end rounded-lg bg-dark-300 p-2">
-                                <div className="flex font-bold capitalize">
-                                    Ward:
-                                </div>
+                                <div className="flex font-bold capitalize">Ward:</div>
 
                                 <input
                                     type="number"
                                     className="m-1 mt-1 flex h-9 flex-row justify-end rounded-lg p-2 shadow-md"
                                     value={ward}
                                     min="0"
-                                    onChange={(e) =>
-                                        setHealth(parseInt(e.target.value))
-                                    }
+                                    onChange={(e) => setHealth(parseInt(e.target.value))}
                                 />
 
                                 <div></div>
@@ -636,15 +574,9 @@ export default function UpdatedCharacterSheet({
                             displayedCreature.traits.includes("climber") ||
                             displayedCreature.traits.includes("flight")) && (
                             <div className="m-2 flex flex-col justify-start rounded-lg bg-dark-300 p-2">
-                                {displayedCreature.traits.includes(
-                                    "swimmer"
-                                ) && <div className="mb-2">Can Swim</div>}
-                                {displayedCreature.traits.includes(
-                                    "climber"
-                                ) && <div className="mb-2">Can Climb</div>}
-                                {displayedCreature.traits.includes(
-                                    "flight"
-                                ) && <div className="mb-2">Can Fly</div>}
+                                {displayedCreature.traits.includes("swimmer") && <div className="mb-2">Can Swim</div>}
+                                {displayedCreature.traits.includes("climber") && <div className="mb-2">Can Climb</div>}
+                                {displayedCreature.traits.includes("flight") && <div className="mb-2">Can Fly</div>}
                             </div>
                         )}
 
@@ -653,22 +585,16 @@ export default function UpdatedCharacterSheet({
                             className={"m-2 rounded-lg p-2"}
                             onClick={() => {
                                 setNumDice(
-                                    Array.apply(
-                                        null,
-                                        Array(
-                                            4 +
-                                                Math.floor(
-                                                    displayedCreature.level / 2
-                                                )
-                                        )
-                                    ).map(Number.prototype.valueOf, 0)
+                                    Array.apply(null, Array(getNumCombatDice(displayedCreature))).map(
+                                        Number.prototype.valueOf,
+                                        0
+                                    )
                                 );
                                 setDiceBonus(0);
                                 setDicePopupOpen(true);
                             }}
                         >
-                            Combat Dice{" "}
-                            {4 + Math.floor(displayedCreature.level / 2)}
+                            Combat Dice {getNumCombatDice(displayedCreature)}
                         </Button>
 
                         <Button
@@ -734,9 +660,7 @@ export default function UpdatedCharacterSheet({
 
             </div> */}
             <div className="m-2 mt-10 rounded-lg bg-dark-400 p-1">
-                <h2 className="m-2 flex items-center justify-center rounded-lg bg-dark-300 p-1">
-                    Actives
-                </h2>
+                <h2 className="m-2 flex items-center justify-center rounded-lg bg-dark-300 p-1">Actives</h2>
             </div>
 
             {/* Items */}
@@ -796,28 +720,20 @@ export default function UpdatedCharacterSheet({
 
             {/* Arts Bar */}
             <div className="m-2 mt-5 grid grid-cols-2 rounded-lg bg-dark-400">
-                <h2 className="m-2 flex items-center justify-center rounded-lg bg-dark-300">
-                    Arts
-                </h2>
+                <h2 className="m-2 flex items-center justify-center rounded-lg bg-dark-300">Arts</h2>
                 <div className="m-2 flex grid grid-cols-1 flex-row justify-end rounded-lg bg-dark-300">
                     {maxStrain > 0 && (
                         <div className="flex flex-row items-center justify-center rounded-lg bg-dark-300">
-                            <div className="flex justify-start p-2 font-bold capitalize">
-                                Strain:
-                            </div>
+                            <div className="flex justify-start p-2 font-bold capitalize">Strain:</div>
 
                             <input
                                 type="number"
                                 className="m-1 flex h-9 w-20 flex-row justify-end rounded-lg p-2 shadow-md"
                                 value={strain}
                                 max={maxStrain}
-                                onChange={(e) =>
-                                    setStrain(parseInt(e.target.value))
-                                }
+                                onChange={(e) => setStrain(parseInt(e.target.value))}
                             />
-                            <div className="flex justify-start">
-                                / {maxStrain}
-                            </div>
+                            <div className="flex justify-start">/ {maxStrain}</div>
 
                             <div className="flex flex-row p-2">
                                 <Button
@@ -845,52 +761,46 @@ export default function UpdatedCharacterSheet({
             {/* Arts */}
             {displayedCreature.arts &&
                 spellsList.length > 0 &&
-                (getNames(displayedCreature.arts, spellsList) as Spell[]).map(
-                    (art) => {
-                        return (
-                            <div className="m-2 grid grid-cols-12 rounded-lg bg-dark-400">
-                                <div className="col-span-2 m-2 flex items-center justify-center overflow-y-auto whitespace-pre-wrap rounded-lg bg-dark-300 p-2 font-bold capitalize">
-                                    {art.name}
-                                    {art.tags.includes("focus")
-                                        ? "\n(Focus)"
-                                        : ""}
-                                </div>
-                                <div
-                                    className={"col-span-1 m-2 flex items-center justify-center rounded-lg p-2 font-bold hover:ring-2 hover:ring-light/75 ".concat(
-                                        art.tags.includes("technique")
-                                            ? "bg-body hover:bg-body-600"
-                                            : art.tags.includes("insight")
-                                              ? "bg-mind hover:bg-mind-600"
-                                              : "bg-soul hover:bg-soul-600"
-                                    )}
-                                    onClick={() => {
-                                        setStrain(strain - (art.level ?? 0));
-                                    }}
-                                >
-                                    {art.level}
-                                    {", "}
-                                    {"#".repeat(art.dice ?? 1) ?? "P"}
-                                </div>
-                                <div
-                                    className={"col-span-8 m-2 overflow-y-auto whitespace-pre-wrap rounded-lg bg-dark-300 p-2 text-left ".concat(
-                                        art.effect.length > 250 ? "text-sm" : ""
-                                    )}
-                                >
-                                    {art.effect}
-                                </div>
-                                <div className="col-span-1 m-2 rounded-lg bg-dark-300 p-2 text-xs capitalize">
-                                    {art.tags.join(", ")}
-                                </div>
+                (getNames(displayedCreature.arts, spellsList) as Spell[]).map((art) => {
+                    return (
+                        <div className="m-2 grid grid-cols-12 rounded-lg bg-dark-400">
+                            <div className="col-span-2 m-2 flex items-center justify-center overflow-y-auto whitespace-pre-wrap rounded-lg bg-dark-300 p-2 font-bold capitalize">
+                                {art.name}
+                                {art.tags.includes("focus") ? "\n(Focus)" : ""}
                             </div>
-                        );
-                    }
-                )}
+                            <div
+                                className={"col-span-1 m-2 flex items-center justify-center rounded-lg p-2 font-bold hover:ring-2 hover:ring-light/75 ".concat(
+                                    art.tags.includes("technique")
+                                        ? "bg-body hover:bg-body-600"
+                                        : art.tags.includes("insight")
+                                          ? "bg-mind hover:bg-mind-600"
+                                          : "bg-soul hover:bg-soul-600"
+                                )}
+                                onClick={() => {
+                                    setStrain(strain - (art.level ?? 0));
+                                }}
+                            >
+                                {art.level}
+                                {", "}
+                                {"#".repeat(art.dice ?? 1) ?? "P"}
+                            </div>
+                            <div
+                                className={"col-span-8 m-2 overflow-y-auto whitespace-pre-wrap rounded-lg bg-dark-300 p-2 text-left ".concat(
+                                    art.effect.length > 250 ? "text-sm" : ""
+                                )}
+                            >
+                                {art.effect}
+                            </div>
+                            <div className="col-span-1 m-2 rounded-lg bg-dark-300 p-2 text-xs capitalize">
+                                {art.tags.join(", ")}
+                            </div>
+                        </div>
+                    );
+                })}
 
             {/* Passives Bar */}
             <div className="m-2 mt-10 grid grid-cols-2 rounded-lg bg-dark-400">
-                <h2 className="m-2 flex items-center justify-center rounded-lg bg-dark-300">
-                    Passives
-                </h2>
+                <h2 className="m-2 flex items-center justify-center rounded-lg bg-dark-300">Passives</h2>
                 <div className="m-2 grid grid-cols-2 justify-end rounded-lg bg-dark-300"></div>
             </div>
 

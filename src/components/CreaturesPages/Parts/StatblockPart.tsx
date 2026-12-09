@@ -1,10 +1,18 @@
-import { useMemo, useState } from "react";
-import { playerCharacterType } from "../../../types/playerCharacterType";
-import { Button } from "../../ui/Button/Button";
+import { useState } from "react";
+import { getNumCombatDice, playerCharacterType } from "../../../types/playerCharacterType";
 import DicePopup from "../../ui/Popups/dicePopup";
 import DamageTaker from "../../CharacterSheet/InteractiveCharSheets/DamageTaker";
 import Popup from "../../ui/Popups/Popup";
 import { cn } from "../../../styling/utilites";
+import dice1 from "../../../assets/IconSVGs/dice/dice-f-1.svg";
+import dice2 from "../../../assets/IconSVGs/dice/dice-f-2.svg";
+import dice3 from "../../../assets/IconSVGs/dice/dice-f-3.svg";
+import dice4 from "../../../assets/IconSVGs/dice/dice-f-4.svg";
+import dice5 from "../../../assets/IconSVGs/dice/dice-f-5.svg";
+import dice6 from "../../../assets/IconSVGs/dice/dice-f-6.svg";
+
+const diceFaces = [dice1, dice2, dice3, dice4, dice5, dice6];
+const staticStatClassName = "rounded-xl px-1.5 py-2 font-semibold";
 
 type Props = {
     player: playerCharacterType;
@@ -28,6 +36,8 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
     const [diceBonus, setDiceBonus] = useState(0);
 
     const [openDmg, setOpenDmg] = useState(false);
+
+    const lockedDice = (player.calculatedStats.lockedDiceValues ?? []).filter((v) => v >= 1 && v <= 6);
     // const [yep, setYep] = useState(0);
 
     // useEffect(() => {
@@ -49,9 +59,9 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
         return (
             <div
                 className={cn(
-                    "clickable rounded-xl ",
+                    "clickable rounded-xl",
                     statClassName,
-                    subStat ? " text-md px-4 py-2 font-semibold md:text-lg" : "px-5 py-3 text-lg font-bold md:text-xl"
+                    subStat ? "px-1.5 py-2 font-semibold" : "px-4 py-3 text-lg font-bold md:px-5 md:text-xl"
                 )}
                 onClick={() => {
                     if (useDamage) {
@@ -99,10 +109,10 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
             />
 
             {/* Main Thing */}
-            <div className="flex items-center justify-center rounded-md md:m-4 md:bg-dark-400 md:p-4">
-                <div className="-m-2 flex flex-col">
+            <div className="flex items-center justify-center rounded-md md:m-2 md:bg-dark-400 md:p-3 md:[zoom:1.1]">
+                <div className="flex flex-col gap-2">
                     {/* Body Mind Soul */}
-                    <div className=" midgroundBox grid grid-cols-3 gap-2 rounded-md bg-dark-300 p-2">
+                    <div className="grid grid-cols-3 gap-2 rounded-md bg-dark-300 p-2">
                         <InteractableStat
                             statValue={player.stats.body}
                             statName="Body"
@@ -120,36 +130,37 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
                         />
                     </div>
 
-                    <div className="flex flex-row justify-between">
-                        {/* Substats */}
-                        <div className="m-2 flex flex-col items-stretch justify-center gap-2 rounded-md bg-dark-300 p-2">
-                            <InteractableStat
-                                statValue={player.stats.arcana}
-                                statName="Arcana"
-                                statClassName="bg-arcana"
-                                subStat
-                            />
-                            <InteractableStat
-                                statValue={player.stats.charm}
-                                statName="Charm"
-                                statClassName="bg-charm"
-                                subStat
-                            />
-                            <InteractableStat
-                                statValue={player.stats.finesse}
-                                statName="Finesse"
-                                statClassName="bg-thieving"
-                                subStat
-                            />
-                            <InteractableStat
-                                statValue={player.stats.nature}
-                                statName="Nature"
-                                statClassName="bg-nature"
-                                subStat
-                            />
-                        </div>
+                    {/* Substats */}
+                    <div className="grid grid-cols-2 gap-2 rounded-md bg-dark-300 p-2 md:grid-cols-4">
+                        <InteractableStat
+                            statValue={player.stats.arcana}
+                            statName="Arcana"
+                            statClassName="bg-arcana"
+                            subStat
+                        />
+                        <InteractableStat
+                            statValue={player.stats.charm}
+                            statName="Charm"
+                            statClassName="bg-charm"
+                            subStat
+                        />
+                        <InteractableStat
+                            statValue={player.stats.finesse}
+                            statName="Finesse"
+                            statClassName="bg-thieving"
+                            subStat
+                        />
+                        <InteractableStat
+                            statValue={player.stats.nature}
+                            statName="Nature"
+                            statClassName="bg-nature"
+                            subStat
+                        />
+                    </div>
+
+                    <div className="flex flex-row gap-2">
                         {/* Calculated Stats */}
-                        <div className="m-2 flex grow flex-col items-stretch justify-center gap-2 rounded-md bg-dark-300 p-2">
+                        <div className="grid grow grid-cols-2 gap-2 rounded-md bg-dark-300 p-2">
                             <InteractableStat
                                 statValue={player.calculatedStats.maxHp}
                                 statName={`HP ${player.calculatedStats.curHp} / `}
@@ -158,6 +169,9 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
                                 absolute
                                 useDamage
                             />
+                            <div className={staticStatClassName + " bg-soul-400"}>
+                                Strain {player.calculatedStats.curStrain} / {player.calculatedStats.maxStrain}
+                            </div>
                             <InteractableStat
                                 statValue={player.calculatedStats.shielding}
                                 statName="Shielding"
@@ -179,6 +193,28 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
                                 subStat
                                 absolute
                             />
+                            <div className={staticStatClassName + " bg-body-400"}>
+                                Combat Dice {getNumCombatDice(player)}
+                            </div>
+                        </div>
+
+                        {/* Locked Dice */}
+                        <div
+                            className="flex flex-col items-center justify-center gap-2 rounded-md bg-dark-300 p-2"
+                            title="Locked dice"
+                        >
+                            {lockedDice.length > 0 ? (
+                                lockedDice.map((value, i) => (
+                                    <img
+                                        key={i}
+                                        src={diceFaces[value - 1]}
+                                        alt={`Locked ${value}`}
+                                        className="h-12 w-12 md:h-16 md:w-16"
+                                    />
+                                ))
+                            ) : (
+                                <div className="h-12 w-12 rounded-lg border-4 border-dashed border-dark-600 md:h-16 md:w-16" />
+                            )}
                         </div>
                     </div>
                 </div>

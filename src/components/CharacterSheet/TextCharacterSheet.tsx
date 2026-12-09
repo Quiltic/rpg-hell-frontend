@@ -2,7 +2,7 @@ import { Trait, Spell, Item } from "../../client";
 import { useItems } from "../../hooks/useItems";
 import { useSpells } from "../../hooks/useSpells";
 import { useTraits } from "../../hooks/useTraits";
-import { playerCharacterType } from "../../types/playerCharacterType";
+import { getNumCombatDice, playerCharacterType } from "../../types/playerCharacterType";
 import { capitalize } from "../../util/textFormatting";
 
 type Props = {
@@ -69,7 +69,7 @@ Level: ${player.level}
 HP: ${player.calculatedStats.curHp}/${player.calculatedStats.maxHp}    Shielding: ${player.calculatedStats.shielding}    Dodge: ${player.calculatedStats.dodge}    
 Strain: ${player.calculatedStats.curStrain}/${player.calculatedStats.maxStrain}    Speed: ${player.calculatedStats.speed}
 
-Locked: [0], Combat Dice ${4 + Math.floor(player.level / 2)}
+Locked: [0], Combat Dice ${getNumCombatDice(player)}
 
 # Paths
 ${player.paths

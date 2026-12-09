@@ -2,6 +2,7 @@ import Markdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 import { Creature } from "../../client";
+import { getNumCombatDice } from "../../types/playerCharacterType";
 
 type Props = {
     displayedCreature: Creature;
@@ -108,7 +109,7 @@ export default function CreatureSheet({ displayedCreature: displayedCreature }: 
                         </div>
 
                         <div className="rounded-md bg-dark-300 p-2">
-                            CD: {displayedCreature.cd || 4 + Math.floor(displayedCreature.level / 2)}
+                            CD: {displayedCreature.cd || getNumCombatDice(displayedCreature)}
                         </div>
                     </div>
                 </div>
