@@ -236,21 +236,23 @@ export default function RefinedCharacterSheet({ player: player, setPlayer: setPl
 
             <div className="m-4 flex flex-col rounded-md border-2 border-solid border-body-700/20 bg-dark-400">
                 {/* Name/Level/Types */}
-                <div className="grid grid-cols-2 rounded-md bg-dark-400">
-                    <div className="center m-2 flex rounded-lg bg-dark-300 p-2 ">
-                        <input
-                            type="text"
-                            placeholder={"Name"}
-                            className="w-full rounded-lg p-2 shadow-md"
-                            value={player.name}
-                            onChange={(e) => setPlayer({ ...player, name: e.target.value })}
-                        />
-                    </div>
-
-                    <div className="m-2 flex flex-row items-center justify-end rounded-md bg-dark-400 p-2 capitalize">
+                <div className="rounded-md bg-dark-400 lg:grid lg:grid-cols-2">
+                    <div>
+                        <div className="center m-2 flex rounded-lg bg-dark-300 p-2 ">
+                            <input
+                                type="text"
+                                placeholder={"Name"}
+                                className="w-full rounded-lg p-2 shadow-md"
+                                value={player.name}
+                                onChange={(e) => setPlayer({ ...player, name: e.target.value })}
+                            />
+                        </div>
                         <div className="ml-2 mr-2 rounded-md bg-dark-300 p-2 text-lg font-bold md:text-xl">
                             Level: {player.level}
                         </div>
+                    </div>
+
+                    <div className="m-2 flex flex-row items-center justify-end rounded-md bg-dark-400 p-2 capitalize">
                         <Button
                             className="ml-2 mr-2 p-2 md:text-lg"
                             variant={"nature"}
@@ -297,6 +299,9 @@ export default function RefinedCharacterSheet({ player: player, setPlayer: setPl
                     <Statblock
                         player={player}
                         setPlayer={setPlayer}
+                        setOpenDice={setOpenDice}
+                        setDice={setDice}
+                        setDiceBonus={setDiceBonus}
                     />
                     {/* Tabs -> Dice/Dmg */}
                     <Tab.Group

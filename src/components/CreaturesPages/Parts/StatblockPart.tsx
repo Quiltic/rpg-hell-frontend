@@ -10,9 +10,10 @@ import dice3 from "../../../assets/IconSVGs/dice/dice-f-3.svg";
 import dice4 from "../../../assets/IconSVGs/dice/dice-f-4.svg";
 import dice5 from "../../../assets/IconSVGs/dice/dice-f-5.svg";
 import dice6 from "../../../assets/IconSVGs/dice/dice-f-6.svg";
+import { changeItemInArray } from "../../../util/creatureHelpers";
 
 const diceFaces = [dice1, dice2, dice3, dice4, dice5, dice6];
-const maxLockedDice = 1;
+// const maxLockedDice = 1;
 const staticStatClassName = "rounded-xl px-1.5 py-2 font-semibold";
 
 type Props = {
@@ -20,6 +21,9 @@ type Props = {
     setPlayer: (player: playerCharacterType) => void;
     // isOpen:boolean;
     // setIsOpen:() => void;
+    setOpenDice: (s: boolean) => void;
+    setDice: (s: number[]) => void;
+    setDiceBonus: (s: number) => void;
 };
 
 type InterativeStatProps = {
@@ -29,20 +33,33 @@ type InterativeStatProps = {
     subStat?: boolean;
     absolute?: boolean;
     useDamage?: boolean;
+    useCombatDice?: boolean;
 };
 
-export default function Statblock({ player: player, setPlayer: setPlayer }: Props) {
-    const [openDice, setOpenDice] = useState(false);
-    const [dice, setDice] = useState([1]);
-    const [diceBonus, setDiceBonus] = useState(0);
+export default function Statblock({
+    player: player,
+    setPlayer: setPlayer,
+    setOpenDice: setOpenDice,
+    setDice: setDice,
+    setDiceBonus: setDiceBonus,
+}: Props) {
+    // const [openDice, setOpenDice] = useState(false);
+    // const [dice, setDice] = useState([1]);
+    // const [diceBonus, setDiceBonus] = useState(0);
 
     const [openDmg, setOpenDmg] = useState(false);
     const [openLocked, setOpenLocked] = useState(false);
+    const [picking, setPicking] = useState(0);
+
+    const maxLockedDice = Math.max(
+        player.calculatedStats.lockedDiceValues ? player.calculatedStats.lockedDiceValues.length : 1,
+        1
+    );
 
     const lockedDice = (player.calculatedStats.lockedDiceValues ?? [])
-        .filter((v) => v >= 1 && v <= 6)
+        .filter((v) => v >= 0 && v <= 6)
         .slice(0, maxLockedDice);
-    const lockedDiceSlots = Array.from({ length: maxLockedDice }, (_, i) => lockedDice[i]);
+    const lockedDiceSlots = Array.from({ length: maxLockedDice }, (_, i) => lockedDice[i] || 0);
 
     function setLockedDice(values: number[]) {
         setPlayer({
@@ -67,6 +84,7 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
         subStat = false,
         absolute = false,
         useDamage = false,
+        useCombatDice = false,
     }: InterativeStatProps) {
         return (
             <div
@@ -78,6 +96,10 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
                 onClick={() => {
                     if (useDamage) {
                         setOpenDmg(true);
+                    } else if (useCombatDice) {
+                        setDiceBonus(0);
+                        setDice(Array(statValue).fill(1));
+                        setOpenDice(true);
                     } else {
                         setDiceBonus(statValue);
                         setDice([1]);
@@ -98,14 +120,14 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
 
     return (
         <>
-            <DicePopup
+            {/* <DicePopup
                 startingDice={dice}
                 startingBonus={diceBonus}
                 isOpen={openDice}
                 setIsOpen={setOpenDice}
                 setDice={setDice}
                 setBonus={setDiceBonus}
-            />
+            /> */}
 
             <Popup
                 displayedContentName={"Healing & Damage"}
@@ -134,7 +156,7 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
                                 className="clickable"
                                 aria-label={`Lock a ${i + 1}`}
                                 onClick={() => {
-                                    setLockedDice([...lockedDice, i + 1]);
+                                    setLockedDice(changeItemInArray(lockedDice, picking, i + 1));
                                     setOpenLocked(false);
                                 }}
                             >
@@ -234,9 +256,14 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
                                 subStat
                                 absolute
                             />
-                            <div className={staticStatClassName + " bg-body-400"}>
-                                Combat Dice {getNumCombatDice(player)}
-                            </div>
+                            <InteractableStat
+                                statValue={getNumCombatDice(player)}
+                                statName="Combat Dice"
+                                statClassName="bg-body-400"
+                                subStat
+                                useCombatDice
+                                absolute
+                            />
                         </div>
 
                         {/* Locked Dice */}
@@ -251,21 +278,29 @@ export default function Statblock({ player: player, setPlayer: setPlayer }: Prop
                                         type="button"
                                         className="clickable"
                                         aria-label={`Remove locked ${value}`}
-                                        onClick={() => setLockedDice(lockedDice.filter((_, j) => j !== i))}
+                                        onClick={() => setLockedDice(changeItemInArray(lockedDice, i, 0))}
                                     >
                                         <img
                                             src={diceFaces[value - 1]}
                                             alt={`Locked ${value}`}
-                                            className="h-12 w-12 md:h-16 md:w-16"
+                                            className={`h-${14 - Math.ceil(maxLockedDice / 2) * 2} w-${14 - Math.ceil(maxLockedDice / 2) * 2} 
+                                                md:h-${18 - Math.ceil(maxLockedDice / 2) * 2} md:w-${18 - Math.ceil(maxLockedDice / 2) * 2}`}
                                         />
                                     </button>
                                 ) : (
                                     <button
                                         key={i}
                                         type="button"
-                                        className="clickable h-12 w-12 rounded-lg border-4 border-dashed border-dark-600 md:h-16 md:w-16"
+                                        className={cn(
+                                            "clickable rounded-lg border-4 border-dashed border-dark-600",
+                                            `h-${14 - Math.ceil(maxLockedDice / 2) * 2} w-${14 - Math.ceil(maxLockedDice / 2) * 2} 
+                                            md:h-${18 - Math.ceil(maxLockedDice / 2) * 2} md:w-${18 - Math.ceil(maxLockedDice / 2) * 2}`
+                                        )}
                                         aria-label="Lock a dice"
-                                        onClick={() => setOpenLocked(true)}
+                                        onClick={() => {
+                                            setPicking(i);
+                                            setOpenLocked(true);
+                                        }}
                                     />
                                 )
                             )}

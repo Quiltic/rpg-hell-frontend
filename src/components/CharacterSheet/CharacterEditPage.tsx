@@ -346,6 +346,9 @@ export default function CharacterEditPage() {
                         <Statblock
                             player={player}
                             setPlayer={setPlayer}
+                            setOpenDice={() => {}}
+                            setDice={() => {}}
+                            setDiceBonus={() => {}}
                         />
                         <Button
                             className=" ml-2 mr-2 rounded-md p-2 md:text-lg"
