@@ -22,7 +22,7 @@
 
 
     {"name":"cloaked","category":"boon","effect":"You may spend Cloaked to become Hidden or gain +1d6 damage on an Attack.","extra":""},
-    {"name":"empowered","category":"boon","effect":"You may spend Empowered to gain Advantage on a Check, gain an Attack's Bonus, or not have an Attack's Downside.","extra":""},
+    {"name":"empowered","category":"boon","effect":"You may spend Empowered to gain Advantage on a Check, gain an Attack's Bonus, or not have an Attack's Downside.","extra":"", "aliases":["empower"]},
     {"name":"warded","category":"boon","effect":"You may spend Warded to re-roll a Dodge or Contest roll, or to remove a Bane.","extra":"","aliases":["ward"]},
     {"name":"invisible","category":"boon","effect":"You cannot be seen at all, have no shadow, and have Advantage on Hidden Contests.","extra":""},
     
