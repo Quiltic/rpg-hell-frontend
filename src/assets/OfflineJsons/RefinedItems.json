@@ -209,7 +209,7 @@
     {
         "name": "long bow",
         "description": "",
-        "effect": "On Hit: Do 2 damage. Bonus: Gain +2 damage. Downside: -2 Damage.",
+        "effect": "On Hit: Do 2 damage. Bonus: Gain +2 damage. Downside: -8 Range.",
         "upgrades": [
             "Arching - Targets do not gain the Hunker Down bonus to Dodge.",
             "Stiff - +2 damage, -8 Range",
@@ -225,7 +225,7 @@
         "description": "",
         "effect": "On Hit: Do 1 damage. Bonus: If you spent Cloaked, gain Cloaked.",
         "upgrades": [
-            "Pin - This weapon has +1d4 damage while you are Hidden or when you use Cloaked."
+            "Pin - This weapon has +3 damage while you are Hidden or when you use Cloaked."
         ],
         "tags": "weapon, side, mind 1",
         "rarity": "mundane",
@@ -420,7 +420,7 @@
     {
         "name": "bandage",
         "description": "",
-        "effect": "Spend ⚂ and the Bandage; Heal a creature within 1 tile of you 1+1d4.",
+        "effect": "Spend ⚂ and the Bandage; Heal a creature within 1 tile of you 1+1d6.",
         "upgrades": [],
         "tags": "consumable, medicine",
         "rarity": "mundane",
@@ -782,7 +782,7 @@
     {
         "name": "empty soul gem dagger",
         "description": "A clear quartz crystal, sharpened, placed on a brass handle.",
-        "effect": "On Hit: If the target is dead or lvl 4 or less Absorb their SOUL charging the Gem by their Level. If the target is lvl 5 or higher: Do 2 damage. \nBonus: Gain +1d4 damage.\nAt 300 levels absorbed the Gem Becomes filled and you gain a Soul Gem.",
+        "effect": "On Hit: If the target is dead or lvl 4 or less Absorb their SOUL charging the Gem by their Level. If the target is lvl 5 or higher: Do 2 damage. \nBonus: Gain +2 damage.\nAt 300 levels absorbed the Gem Becomes filled and you gain a Soul Gem.",
         "upgrades": [
             "Silent - This weapon has +2 damage while you are Hidden.",
             "Throwing - Double the Throw Range of this weapon."

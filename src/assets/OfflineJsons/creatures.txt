@@ -1,0 +1,32 @@
+Zombie
+t1, dr:1, undead
+100
+0--0
+hp:8, d:0, sh:0, sp:5
+
+Swipe - ##; Melee Attack. On Hit: 2 damage. Bonus: 2 damage.
+
+Revive - When killed, if the body inset destroyed the zombie revives at full health and with all charges to abilities restored.
+
+Monstrous Revive - If Revive triggers while in a pile of other creatures with that tag roll a d12. On a 6 or lower all creatures revive as a Amalgamated Mass.
+
+
+Zombie (chef)
+Icky Spoon - ##; Melee Attack. On Hit: 2 damage and the target spends 1 Strain. Bonus: Spend 1 more Strain On Hit.
+
+The Pot - ##, once per combat; Range 3 Aoe2. Soul Contest, On Win: target gains 3 Stun and throws up. On Lose: 1 Stun.
+
+
+Zombie (farmer)
+200
+
+Pitchfork - ##; Melee Attack, Reaching 2. On Hit: 2 damage. Bonus: +1 Reaching. Downside: No Reaching.
+
+Sickle - ##; Melee Attack. On Hit: 2 damage. Bonus: 1 AP damage for every 1 rolled on next turn. 
+
+
+Zombie (Mirfolk)
+
+Aquatic - Cant drown, can Swim, gains +3 Speed while Swimming, but has -2 Speed on Land. 
+
+Drag Under - ##; Grapple Contest within 1 tile. On Win: Target is Grappled then Move your SPEED. 
