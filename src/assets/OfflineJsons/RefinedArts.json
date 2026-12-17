@@ -35,7 +35,7 @@ T4 (3 total)
 - 2 path spisific
 
 "Fighter - Dps/Combat/Weps",
-[6,5,3,1],
+[6,5,2,1],
     {"name": "destructive strike", "level": 1, "stat": "fighter", "tags": "weapon, power", "strain": 0, "dice": 2, "effect": "Spend ⚂⚂; Do a Weapon Attack with -3 to the Attack Sum. (This -3 does not give Bonuses or Downsides only the original sum does). This Attack gains +5 damage.", "activators": 3},
     {"name": "charge", "level": 1, "stat": "fighter", "tags": "movement", "strain": 1, "dice": 2, "effect": "Spend ⚂⚂ and 1 Strain; Move your SPEED. If you move at least 3 tiles, do a Melee Weapon Attack against a target you move next to.", "activators": 1},
     {"name": "reach for it", "level": 1, "stat": "fighter", "tags": "weapon", "strain": 0, "dice": 2, "effect": "Spend ⚂⚂; Do a Melee Attack with Reaching 2 (or +1 Reaching if it already has Reaching).", "activators": 1},
@@ -47,9 +47,8 @@ T4 (3 total)
     {"name": "bull rush", "level": 2, "stat": "fighter", "tags": "movement", "strain": 1, "dice": 1, "effect": "Spend ⚂ and 1 Strain; Move your SPEED, you may move through creatures and weak walls. You Knockback creatures you moved through equal to your BODY, or destroy segments of the wall you move through. ", "activators": 1},
     {"name": "cleave", "level": 2, "stat": "fighter", "tags": "weapon", "strain": 1, "dice": 2, "effect": "Spend ⚂⚂ and 1 Strain; Do a Melee Weapon Attack against up to 3 targets within your Weapon Range.", "activators": 1},
     {"name":"parry","level":2,"stat":"fighter","tags":"reaction, protection","strain":1,"dice":1,"effect":"Reaction (Locked #) and 1 Strain; When you take damage from a Weapon Attack, reduce the damage by the dice spent (to a minimum of 1).","activators":1},
-    headbut was here so probably add another stun or debuff thing 
+    {"name": "battle trance", "level": 2, "stat": "fighter", "tags": "buff, self", "strain": 4, "dice": 1, "effect": "Spend ⚂ and 4 Strain; Focus on the Battle. When activated and for the next minute, at the beginning of your turn you are Empowered until the beginning of your next turn.", "activators": 3},
 
-    {"name": "battle trance", "level": 3, "stat": "fighter", "tags": "buff, self", "strain": 4, "dice": 1, "effect": "Spend ⚂ and 4 Strain; Focus on the Battle. For the next minute you have +1 to BODY rolls and at the beginning of your turn you are Empowered until the end of your turn.", "activators": 3},
     {"name": "meteor leap", "level": 3, "stat": "fighter", "tags": "movement, weapon", "strain": 2, "dice": 2, "effect": "Spend ⚂⚂ and 2 Strain; Do a jump that sends you up to 2xBody tiles. If you land on a target, do a Weapon Attack with a bonus to the damage equal to half (rounded up) of how far you fell. You do not take fall damage if you hit the target.", "activators": 1},
     {"name":"harden","level":3,"stat":"fighter","tags":"protection, self, focus","strain":4,"dice":1,"effect":"Spend # and 4 Strain; Focus on hardening your body for up to 1 minute. While hardened you take 1 less damage from Attacks (minimum of 1) and gain +1 Body on Checks.","activators":1},
     
@@ -73,7 +72,6 @@ T4 (3 total)
     {"name":"feel the way","level":3,"stat": "survivor","tags":"focus, utility","strain":3,"dice":1,"effect":"Spend # and 3 Strain; Focus on your Senses for up to 1 minute. For this duration you are Blinded, but you can target anything within BODY+MIND tiles of you, and are immune to illusions based on sight.","activators":1},
     {"name":"power though","level":3,"stat": "survivor","tags":"utility, reaction","strain":0,"dice":1,"effect":"Reaction (Locked #); You may use Body instead of any other Stat for a Contest or gain Empowered until the start of your next turn.","activators":1},
     {"name":"acceleration","level":3,"stat": "survivor","tags":"movement, buff, focus","strain":3,"dice":1,"effect":"Spend # and 3 Strain; Focus on doubling your movement for the rest of the turn.","activators":1},
-
 
 
 "Anylist - Dice/Warded/Debuffs",
