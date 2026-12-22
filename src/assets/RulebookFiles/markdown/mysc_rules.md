@@ -24,10 +24,9 @@ When creatures overlap the outermost creature takes all effects that would origi
 
 ## Weapon Rules
 
--   You CAN NOT get Attack Bonuses multiple times per Attack, such as if you give a 6 on an Attack Sum and spend Empowered.
 -   If something was to give a Bonus to a weapon (such as an Enchantment) it becomes a part of the weapon’s Bonus.
--   You may dual wield weapons if both weapons are Side weapons. When you do, you may combine the On Hit, Bonus, and Downside of both weapons into one Attack.
--   After you do an Attack with a non-Side weapon you may spend # to do another Attack with +3 on the Attack Sum if you are using a Side Weapon.
+-   Dual Welding: After spending ⚂⚂ to make a Weapon Attack with a one-handed Weapon (doesent have the tag 'two-handed'), you may make another attack with a Side Weapon (has the tag 'side') immediately after by spending a ⚂, instead of ⚂⚂. This this Attack gains +3 on the sum.
+    Roll 3d6 and pick ⚂⚂ if out of combat.
 
 ## Crafting
 
